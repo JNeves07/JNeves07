@@ -29,27 +29,27 @@
     "GitHub"
   ],
   "stats": {
-    "public_repos": 9,
+    "public_repos": 12,
     "contributions_last_year": 31
   },
   "featured_projects": [
     {
-      "name": "Academia.NET",
-      "description": "Sistema para organizar e controlar dados acadêmicos.",
-      "url": "https://github.com/JNeves07/Academia.NET",
-      "technologies": ["C#", ".NET", "xUnit"]
+      "name": "Juris-Lab",
+      "description": "Busca, curadoria e anotação de jurisprudência com filtros e rastreabilidade.",
+      "url": "https://github.com/JNeves07/Juris-Lab",
+      "technologies": ["FastAPI", "PostgreSQL", "pgvector"]
     },
     {
-      "name": "PokeDex-API",
-      "description": "API REST que lista e exibe informações de Pokémon.",
-      "url": "https://github.com/JNeves07/PokeDex-API",
-      "technologies": ["PHP", "Laravel", "SQLite"]
+      "name": "VariantScope",
+      "description": "Evidências de variantes genômicas com ClinVar, PubMed e ClinicalTrials.gov.",
+      "url": "https://github.com/JNeves07/VariantScope",
+      "technologies": ["FastAPI", "Docker", "Vercel"]
     },
     {
-      "name": "SQL-Lab",
-      "description": "Modelagem e consultas SQL em Laravel com query builder.",
-      "url": "https://github.com/JNeves07/SQL-Lab",
-      "technologies": ["PHP", "Laravel", "MySQL"]
+      "name": "UniApp-StudyHub",
+      "description": "Marketplace acadêmico e grupos de estudo com API e app multiplataforma.",
+      "url": "https://github.com/JNeves07/UniApp-StudyHub",
+      "technologies": [".NET 8", "ASP.NET Core", "MySQL"]
     }
   ],
   "cards": [
