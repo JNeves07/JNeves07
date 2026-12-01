@@ -8,6 +8,7 @@
 [![LINKEDIN](https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/joao-marcele-a30407336/)
 [![EMAIL](https://img.shields.io/badge/EMAIL-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:marcelejoao7@gmail.com)
 [![WHATSAPP](https://img.shields.io/badge/WHATSAPP-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/5599981897798)
+[![ASTRAVERSO](https://img.shields.io/badge/ASTRAVERSO-00BCD4?style=for-the-badge&logo=bookstack&logoColor=white)](https://jneves07.github.io/astraverso/)
 
 </div>
 
