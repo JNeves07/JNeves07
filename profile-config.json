@@ -10,6 +10,7 @@
     "PHP",
     "Laravel",
     "Python",
+    "FastAPI",
     "C#",
     ".NET",
     "APIs REST",
@@ -17,10 +18,12 @@
     "Docker Compose",
     "MySQL",
     "PostgreSQL",
+    "SQLite",
     "IoT",
     "JavaScript",
     "TypeScript",
     "React",
+    "Astro",
     "HTML5",
     "CSS3",
     "Linux",
@@ -29,8 +32,9 @@
     "GitHub"
   ],
   "stats": {
-    "public_repos": 12,
-    "contributions_last_year": 31
+    "public_repos": 13,
+    "contributions_last_year": 80,
+    "followers": 6
   },
   "featured_projects": [
     {
@@ -50,6 +54,12 @@
       "description": "Marketplace acadêmico e grupos de estudo com API e app multiplataforma.",
       "url": "https://github.com/JNeves07/UniApp-StudyHub",
       "technologies": [".NET 8", "ASP.NET Core", "MySQL"]
+    },
+    {
+      "name": "Astraverso",
+      "description": "Loja oficial do universo literário Astraverso, publicada no GitHub Pages.",
+      "url": "https://github.com/JNeves07/astraverso",
+      "technologies": ["Astro", "TypeScript", "GitHub Pages"]
     }
   ],
   "cards": [
