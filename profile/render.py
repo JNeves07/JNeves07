@@ -317,16 +317,16 @@ def header(st):
     right = (f'<text x="{x0}" y="132" class="m rise" font-size="15" fill="{MUTE}">~/github <tspan fill="{ICE}">$</tspan> whoami</text>'
              f'<text x="{x0 - 3}" y="212" class="b rise" font-weight="800" font-size="70" letter-spacing="-2.5" fill="{TEXT}" style="animation-delay:.15s">{NAME}</text>'
              + typing)
-    chips = [("pin", "Caxias, MA — Brasil"), ("cap", "ADS + Eng. de Software · UniFacema"), ("bolt", "Estudando: Machine Learning · Pentest · Malware Analysis")]
+    chips = [("pin", "Caxias, MA — Brasil", 17), ("cap", "Cursando ADS + Eng. de Software · UniFacema", 17), ("bolt", "Estudando: Machine Learning · Cibersegurança · Pentest · Análise de Malware", 16)]
     y = 322
-    for k, (ic, t) in enumerate(chips):
+    for k, (ic, t, fsize) in enumerate(chips):
         if ic == "pin":
             g = f'<path d="M{x0 + 9} {y - 15}a6 6 0 0 1 6 6c0 5-6 11-6 11s-6-6-6-11a6 6 0 0 1 6-6z" stroke="{BLUE}" stroke-width="1.8"/><circle cx="{x0 + 9}" cy="{y - 9}" r="2" fill="{BLUE}"/>'
         elif ic == "cap":
             g = f'<path d="M{x0} {y - 9}l9 -5l9 5l-9 5z" stroke="{CYAN}" stroke-width="1.8" stroke-linejoin="round"/><path d="M{x0 + 4} {y - 6}v5c3 2 7 2 10 0v-5" stroke="{CYAN}" stroke-width="1.8"/>'
         else:
             g = f'<path d="M{x0 + 11} {y - 16}l-7 9h5l-2 8l7 -10h-5z" fill="{ICE}"/>'
-        right += f'<g class="rise" style="animation-delay:{.4 + k * .08:.2f}s">{g}<text x="{x0 + 30}" y="{y}" class="b" font-weight="500" font-size="17" fill="{MUTE}">{esc(t)}</text></g>'
+        right += f'<g class="rise" style="animation-delay:{.4 + k * .08:.2f}s">{g}<text x="{x0 + 30}" y="{y}" class="b" font-weight="500" font-size="{fsize}" fill="{MUTE}">{esc(t)}</text></g>'
         y += 34
     right += f'<rect x="{x0}" y="420" width="{W - 60 - x0}" height="1" fill="{LINE}"/>'
     x = x0
@@ -357,11 +357,11 @@ def about(avatar_src):
         ("in", "Oi! Quem é você?"),
         ("out", "João Marcelo — desenvolvedor full-stack em Caxias (MA)."),
         ("in", "O que você constrói?"),
-        ("out", "Sistemas institucionais, APIs REST, interfaces web e ferramentas que organizam dados."),
+        ("out", "Sistemas institucionais, APIs REST, interfaces web e dados."),
         ("in", "Stack do dia a dia?"),
         ("out", "PHP · Laravel · Python · FastAPI · C#/.NET · React · Docker · PostgreSQL/MySQL"),
         ("in", "E agora?"),
-        ("out", "Eng. de Software (7º) e ADS (4º), na Fábrica de Software do UniFacema. Estudando ML, Pentest e Malware Analysis. Buscando estágio."),
+        ("out", "Eng. Software (7º) + ADS (4º) · UniFacema. Estudando ML, Cibersegurança (Pentest) e Análise de Malware. Buscando estágio."),
     ]
     D = 22
     body = card(W, H)
