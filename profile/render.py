@@ -298,7 +298,7 @@ def header(st):
         f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="12" stroke="{BLUE}" stroke-width="3"/><circle cx="{sx:.0f}" cy="{sy:.0f}" r="4" fill="{BLUE}" class="breathe"/></g>'
     )
     x0 = 610
-    roles = ["Desenvolvedor Back-End", "PHP · Laravel · Docker", "APIs REST & bancos de dados", "Engenharia de Software · UniFacema"]
+    roles = ["Desenvolvedor Full-Stack", "PHP · Python · .NET · React", "APIs REST · front-end · dados", "Engenharia de Software · UniFacema"]
     TD, n = 14, len(roles)
     per = 100 / n
     typing, css_type = "", ""
@@ -317,7 +317,7 @@ def header(st):
     right = (f'<text x="{x0}" y="132" class="m rise" font-size="15" fill="{MUTE}">~/github <tspan fill="{ICE}">$</tspan> whoami</text>'
              f'<text x="{x0 - 3}" y="212" class="b rise" font-weight="800" font-size="70" letter-spacing="-2.5" fill="{TEXT}" style="animation-delay:.15s">{NAME}</text>'
              + typing)
-    chips = [("pin", "Caxias, MA — Brasil"), ("cap", "Eng. de Software · UniFacema"), ("bolt", "Estudando: TypeScript · Python p/ dados · IoT")]
+    chips = [("pin", "Caxias, MA — Brasil"), ("cap", "ADS + Eng. de Software · UniFacema"), ("bolt", "Estudando: Machine Learning · Pentest · Malware Analysis")]
     y = 322
     for k, (ic, t) in enumerate(chips):
         if ic == "pin":
@@ -355,13 +355,13 @@ def about(avatar_src):
     W, H = 1280, 620
     msgs = [
         ("in", "Oi! Quem é você?"),
-        ("out", "João Marcelo — desenvolvedor back-end em Caxias (MA)."),
+        ("out", "João Marcelo — desenvolvedor full-stack em Caxias (MA)."),
         ("in", "O que você constrói?"),
-        ("out", "Sistemas institucionais, APIs REST e ferramentas que organizam dados."),
+        ("out", "Sistemas institucionais, APIs REST, interfaces web e ferramentas que organizam dados."),
         ("in", "Stack do dia a dia?"),
-        ("out", "PHP · Laravel · Python · FastAPI · C#/.NET · Docker · PostgreSQL/MySQL"),
+        ("out", "PHP · Laravel · Python · FastAPI · C#/.NET · React · Docker · PostgreSQL/MySQL"),
         ("in", "E agora?"),
-        ("out", "Eng. de Software (7º) e ADS (4º), na Fábrica de Software do UniFacema. Buscando estágio."),
+        ("out", "Eng. de Software (7º) e ADS (4º), na Fábrica de Software do UniFacema. Estudando ML, Pentest e Malware Analysis. Buscando estágio."),
     ]
     D = 22
     body = card(W, H)
@@ -757,7 +757,7 @@ def trajetoria():
     P = [("Formação", "7º", 54, "período · Eng. de Software", "UniFacema · ADS 4º período", BLUE, cap),
          ("Experiência", "Atual", 40, "Fábrica de Software · UniFacema", "sistemas institucionais e dados", SKY, case),
          ("Idiomas", "4", 54, "idiomas no repertório", "PT · EN B1 · ES B1 · Libras", ICE, globe),
-         ("Objetivo", "Estágio", 40, "buscando oportunidade", "back-end · APIs · dados", CYAN, target)]
+         ("Objetivo", "Estágio", 40, "buscando oportunidade", "full-stack · APIs · dados", CYAN, target)]
     body = card(W, H, "Trajetória", "FORMAÇÃO · EXPERIÊNCIA · IDIOMAS")
     w = (W - 64 - 3 * 16) / 4
     for k, (name, num, numsize, lab, sub, col, glyph) in enumerate(P):

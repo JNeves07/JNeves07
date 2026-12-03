@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./profile/cards/01-header.svg" width="100%" alt="João Marcelo — desenvolvedor back-end" />
+  <img src="./profile/cards/01-header.svg" width="100%" alt="João Marcelo — desenvolvedor full-stack" />
 </p>
 
 <p align="center">

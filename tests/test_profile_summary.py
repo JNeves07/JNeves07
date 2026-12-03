@@ -21,7 +21,7 @@ def valid_config() -> dict:
     return {
         "username": "JNeves07",
         "name": "João Marcelo",
-        "role": "Desenvolvedor Back-End",
+        "role": "Desenvolvedor Full-Stack",
         "theme": "tokyonight",
         "technologies": ["Python", "Docker", "APIs REST"],
         "stats": {"public_repos": 9, "contributions_last_year": 31},
@@ -64,7 +64,7 @@ class ProfileSummaryTests(unittest.TestCase):
         config = {
             "username": "",
             "name": "João",
-            "role": "Back-End",
+            "role": "Full-Stack",
             "technologies": ["Python", "Python", ""],
             "stats": {"public_repos": -1},
             "cards": "3-stats.svg",
