@@ -410,7 +410,7 @@ def about(avatar_src):
 # ─────────── 03 · TECH STACK on spinning 3D rings ───────────
 RINGS = [
     ("LINGUAGENS & FRONT-END", ["php", "javascript", "typescript", "python", "csharp", "html5", "css", "react", "bootstrap", "tailwindcss"], 1),
-    ("BACK-END & DADOS", ["laravel", "fastapi", "dotnet", "nodedotjs", "express", "postgresql", "mysql", "mongodb", "redis", "duckdb"], -1),
+    ("APIs & DADOS", ["laravel", "fastapi", "dotnet", "nodedotjs", "express", "postgresql", "mysql", "mongodb", "redis", "duckdb"], -1),
     ("INFRA & FERRAMENTAS", ["docker", "linux", "nginx", "git", "github", "githubactions", "vercel", "postman", "astro", "sqlite"], 1),
 ]
 
