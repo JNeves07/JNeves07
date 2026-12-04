@@ -50,10 +50,10 @@
       "technologies": ["FastAPI", "Docker", "Vercel"]
     },
     {
-      "name": "UniApp-StudyHub",
-      "description": "Marketplace acadêmico e grupos de estudo com API e app multiplataforma.",
-      "url": "https://github.com/JNeves07/UniApp-StudyHub",
-      "technologies": [".NET 8", "ASP.NET Core", "MySQL"]
+      "name": "Nebula",
+      "description": "Plataforma acadêmica modular em .NET 10: identidade, marketplace, grupos, avaliação e agenda.",
+      "url": "https://github.com/JNeves07/Nebula",
+      "technologies": [".NET 10", "ASP.NET Core", "EF Core", "SQLite"]
     },
     {
       "name": "Astraverso",

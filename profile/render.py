@@ -783,7 +783,7 @@ def trajetoria():
 REPOS = [
     ("Juris-Lab", "Busca, curadoria e anotação de jurisprudência com filtros combináveis e rastreabilidade.", "Python", "#3572A5", ["fastapi", "postgresql", "docker"], BLUE),
     ("VariantScope", "Evidências de variantes genômicas cruzando ClinVar, PubMed e ClinicalTrials.gov.", "Python", "#3572A5", ["fastapi", "docker", "vercel"], CYAN),
-    ("UniApp-StudyHub", "Marketplace acadêmico e grupos de estudo com API REST e app .NET MAUI multiplataforma.", "C#", "#68217A", ["dotnet", "mysql", "docker"], ICE),
+    ("Nebula", "Plataforma acadêmica modular em .NET 10: identidade, marketplace, grupos, avaliação e agenda.", "C#", "#68217A", ["dotnet", "sqlite", "docker"], ICE),
     ("astraverso", "Loja oficial do universo literário Astraverso, em Astro, publicada no GitHub Pages.", "Astro", "#BC52EE", ["astro", "typescript", "githubpages"], SKY),
 ]
 
