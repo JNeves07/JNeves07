@@ -40,10 +40,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JNeves07/Juris-Lab"><img src="./profile/cards/11-repo-1.svg" width="49%" alt="Juris-Lab" /></a>
-  <a href="https://github.com/JNeves07/VariantScope"><img src="./profile/cards/11-repo-2.svg" width="49%" alt="VariantScope" /></a>
-  <a href="https://github.com/JNeves07/Nebula"><img src="./profile/cards/11-repo-3.svg" width="49%" alt="Nebula" /></a>
-  <a href="https://github.com/JNeves07/astraverso"><img src="./profile/cards/11-repo-4.svg" width="49%" alt="Astraverso" /></a>
+  <a href="https://github.com/JNeves07/Ariadne"><img src="./profile/cards/11-repo-1.svg" width="49%" alt="Ariadne" /></a>
+  <a href="https://github.com/JNeves07/Vigia"><img src="./profile/cards/11-repo-2.svg" width="49%" alt="Vigia" /></a>
+  <a href="https://github.com/JNeves07/Bussola"><img src="./profile/cards/11-repo-3.svg" width="49%" alt="Bussola" /></a>
+  <a href="https://github.com/JNeves07/Farol"><img src="./profile/cards/11-repo-4.svg" width="49%" alt="Farol" /></a>
+  <a href="https://github.com/JNeves07/Rastro"><img src="./profile/cards/11-repo-5.svg" width="49%" alt="Rastro" /></a>
+  <a href="https://github.com/JNeves07/Ponte"><img src="./profile/cards/11-repo-6.svg" width="49%" alt="Ponte" /></a>
+  <a href="https://github.com/JNeves07/Juris-Lab"><img src="./profile/cards/11-repo-7.svg" width="49%" alt="Juris-Lab" /></a>
+  <a href="https://github.com/JNeves07/VariantScope"><img src="./profile/cards/11-repo-8.svg" width="49%" alt="VariantScope" /></a>
+  <a href="https://github.com/JNeves07/Nebula"><img src="./profile/cards/11-repo-9.svg" width="49%" alt="Nebula" /></a>
+  <a href="https://github.com/JNeves07/astraverso"><img src="./profile/cards/11-repo-10.svg" width="49%" alt="Astraverso" /></a>
 </p>
 
 <p align="center">

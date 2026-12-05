@@ -29,14 +29,57 @@
     "Linux",
     "Nginx",
     "Git",
-    "GitHub"
+    "GitHub",
+    "GitHub Actions",
+    "Machine Learning",
+    "Inferência causal",
+    "Observabilidade",
+    "Cibersegurança",
+    "Pentest",
+    "Análise de Malware"
   ],
   "stats": {
-    "public_repos": 13,
-    "contributions_last_year": 80,
+    "public_repos": 20,
+    "contributions_last_year": 121,
     "followers": 6
   },
   "featured_projects": [
+    {
+      "name": "Ariadne",
+      "description": "Auditoria arquitetural de código Python com grafo de dependências, ciclos, camadas e acoplamento semântico.",
+      "url": "https://github.com/JNeves07/Ariadne",
+      "technologies": ["Python", "AST", "FastAPI"]
+    },
+    {
+      "name": "Vigia",
+      "description": "AIOps com previsão de violação de SLO, política auditável e dry-run por padrão.",
+      "url": "https://github.com/JNeves07/Vigia",
+      "technologies": ["Python", "FastAPI", "AIOps"]
+    },
+    {
+      "name": "Bussola",
+      "description": "Elasticidade-preço com ajuste de backdoor, bootstrap e simulação contrafactual.",
+      "url": "https://github.com/JNeves07/Bussola",
+      "technologies": ["Python", "Inferência causal", "NumPy"]
+    },
+    {
+      "name": "Farol",
+      "description": "Feature flags e experimentos A/B com bucketing determinístico, cache ETag e auto-rollback.",
+      "url": "https://github.com/JNeves07/Farol",
+      "technologies": ["Python", "FastAPI", "SQLite"]
+    },
+    {
+      "name": "Rastro",
+      "description": "Session replay semântico com eventos comprimidos, timeline, fricção e viewer.",
+      "url": "https://github.com/JNeves07/Rastro",
+      "technologies": ["Python", "FastAPI", "JavaScript"]
+    },
+    {
+      "name": "Ponte",
+      "description": "Gateway multi-adquirente com idempotência estrita, circuit breaker e conciliação.",
+      "url": "https://github.com/JNeves07/Ponte",
+      "technologies": ["Python", "FastAPI", "Pagamentos"]
+    },
     {
       "name": "Juris-Lab",
       "description": "Busca, curadoria e anotação de jurisprudência com filtros e rastreabilidade.",

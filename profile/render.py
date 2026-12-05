@@ -27,7 +27,7 @@ FONTS = ROOT / "fonts"
 STATIC = os.environ.get("STATIC") == "1"
 OUT.mkdir(exist_ok=True)
 ICONS = json.loads((ROOT / "icons.json").read_text())
-PRODUCTION_PROJECTS = 4  # portfólio, Juris-Lab, VariantScope, Astraverso
+PRODUCTION_PROJECTS = 10  # portfólio, 6 projetos novos, Juris-Lab, VariantScope, Astraverso
 
 # ─────────── paleta: navy + azul royal / ciano / gelo / sky ───────────
 BG, BG2, LINE = "#080E20", "#0F1730", "#1E2B4F"
@@ -781,10 +781,16 @@ def trajetoria():
 
 # ─────────── 11 · PINNED-STYLE REPO CARDS (coloured) ───────────
 REPOS = [
-    ("Juris-Lab", "Busca, curadoria e anotação de jurisprudência com filtros combináveis e rastreabilidade.", "Python", "#3572A5", ["fastapi", "postgresql", "docker"], BLUE),
-    ("VariantScope", "Evidências de variantes genômicas cruzando ClinVar, PubMed e ClinicalTrials.gov.", "Python", "#3572A5", ["fastapi", "docker", "vercel"], CYAN),
-    ("Nebula", "Plataforma acadêmica modular em .NET 10: identidade, marketplace, grupos, avaliação e agenda.", "C#", "#68217A", ["dotnet", "sqlite", "docker"], ICE),
-    ("astraverso", "Loja oficial do universo literário Astraverso, em Astro, publicada no GitHub Pages.", "Astro", "#BC52EE", ["astro", "typescript", "githubpages"], SKY),
+    ("Ariadne", "Grafo de dependências, ciclos, camadas e acoplamento semântico em repositórios Python.", "Python", "#3572A5", ["python", "fastapi", "githubactions"], BLUE),
+    ("Vigia", "Previsão de violação de SLO, política auditável e auto-healing com dry-run.", "Python", "#3572A5", ["python", "fastapi", "docker"], CYAN),
+    ("Bussola", "Elasticidade-preço com backdoor, bootstrap e simulação contrafactual.", "Python", "#3572A5", ["python", "fastapi", "githubactions"], ICE),
+    ("Farol", "Feature flags, experimentos A/B e rollback automático por guardrail.", "Python", "#3572A5", ["python", "fastapi", "sqlite"], SKY),
+    ("Rastro", "Session replay semântico com timeline, fricção e SDK privado por padrão.", "Python", "#3572A5", ["python", "javascript", "docker"], BLUE),
+    ("Ponte", "Idempotência, circuit breaker e conciliação entre adquirentes de pagamento.", "Python", "#3572A5", ["python", "fastapi", "docker"], CYAN),
+    ("Juris-Lab", "Busca, curadoria e anotação de jurisprudência com filtros combináveis e rastreabilidade.", "Python", "#3572A5", ["fastapi", "postgresql", "docker"], ICE),
+    ("VariantScope", "Evidências de variantes genômicas cruzando ClinVar, PubMed e ClinicalTrials.gov.", "Python", "#3572A5", ["fastapi", "docker", "vercel"], SKY),
+    ("Nebula", "Plataforma acadêmica modular em .NET 10: identidade, marketplace, grupos, avaliação e agenda.", "C#", "#68217A", ["dotnet", "sqlite", "docker"], BLUE),
+    ("astraverso", "Loja oficial do universo literário Astraverso, em Astro, publicada no GitHub Pages.", "Astro", "#BC52EE", ["astro", "typescript", "githubpages"], CYAN),
 ]
 
 
