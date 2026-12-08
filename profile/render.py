@@ -1110,35 +1110,87 @@ def _trail(P):
     P.rect(20, 49, 7, 1, "#FF8A98")
 
 
+def _comet(P, x, y, length=12):
+    for k in range(length):
+        c = "#A9C6FF" if k < 3 else ("#3C5F9C" if k < 8 else "#1E4488")
+        P.rect(x - 2 * k, y + k, 2, 1, c)
+    P.rect(x - 1, y - 1, 3, 3, "#FFE6A6")
+    P.rect(x, y, 1, 1, "#FFFFFF")
+    P.rect(x - 4, y, 4, 1, "#F3C969")
+    P.rect(x, y - 4, 1, 4, "#F3C969")
+
+
 def _book(P):
-    page, page2, gold = "#DCE8FF", "#AFC8F5", "#C9923A"
-    P.rect(27, 71, 25, 12, page)
-    P.rect(58, 71, 25, 12, page)
-    for k in range(6):
-        P.rect(30 + k, 65 + k, 22 - k, 1, page)
-        P.rect(80 - k - 22, 65 + k, 22 - k, 1, page)
-    P.rect(52, 64, 6, 20, gold)
-    P.rect(52, 64, 6, 1, "#F3C969")
-    for k in range(3):
-        P.rect(32, 73 + k * 3, 16, 1, page2)
-        P.rect(62, 73 + k * 3, 16, 1, page2)
-    P.rect(27, 82, 52, 2, "#6E8FFF")
-    P.rect(56, 80, 3, 10, "#E8465A")
-    P.rect(56, 90, 1, 2, "#E8465A")
-    P.rect(58, 90, 1, 2, "#E8465A")
-    stars = [(49, 54), (60, 46), (45, 38), (63, 30), (54, 21), (72, 40), (38, 28)]
-    for k in range(len(stars) - 1):
-        P.line(stars[k][0], stars[k][1], stars[k + 1][0], stars[k + 1][1], "#2F6BFF", 1)
+    page, page2, shade = "#E7F0FF", "#B9CDF2", "#7E9BD0"
+    cover, cover2 = "#14315F", "#0B1D3D"
+    gold, gold2 = "#F3C969", "#C9923A"
+
+    for k in range(0, 30, 2):
+        a = math.pi + math.pi * k / 29
+        P.rect(55 + int(31 * math.cos(a)), 78 + int(23 * math.sin(a)), 1, 1,
+               ("#2F6BFF", "#F3C969", "#5FD4FF")[(k // 2) % 3])
+
+    for i, (w, c) in enumerate(((58, "#071226"), (46, "#050E20"), (30, "#040A18"))):
+        P.rect(55 - w // 2, 92 + i, w, 1, c)
+
+    for x in range(27, 54):
+        t = (x - 27) / 26
+        top = 67 + int(5 * t * t)
+        P.rect(x, top, 1, 84 - top, page)
+        P.rect(x, top, 1, 1, "#F9FBFF")
+    for x in range(57, 84):
+        t = (83 - x) / 26
+        top = 67 + int(5 * t * t)
+        P.rect(x, top, 1, 84 - top, page)
+        P.rect(x, top, 1, 1, "#F9FBFF")
+
+    for y, x0, x1 in ((84, 27, 83), (85, 28, 82), (86, 29, 81)):
+        P.rect(x0, y, x1 - x0, 1, page if y % 2 == 0 else page2)
+
+    P.rect(51, 72, 1, 12, shade)
+    P.rect(58, 72, 1, 12, shade)
+
+    P.rect(33, 71, 4, 4, gold2)
+    P.rect(33, 71, 2, 2, gold)
+    for y, x0, x1 in ((73, 39, 50), (76, 33, 50), (79, 33, 48), (82, 33, 45),
+                      (73, 60, 78), (76, 60, 80), (79, 60, 76), (82, 60, 71)):
+        P.rect(x0, y, x1 - x0, 1, page2)
+
+    P.rect(52, 70, 6, 18, gold2)
+    P.rect(53, 70, 4, 18, gold)
+    P.rect(54, 70, 1, 18, "#FFE6A6")
+    P.rect(52, 75, 6, 1, "#8A5F22")
+    P.rect(52, 81, 6, 1, "#8A5F22")
+
+    P.rect(24, 87, 62, 5, cover)
+    P.rect(24, 87, 62, 1, "#1E4488")
+    P.rect(24, 91, 62, 1, cover2)
+    P.rect(24, 87, 2, 5, gold2)
+    P.rect(84, 87, 2, 5, gold2)
+
+    P.rect(57, 70, 3, 22, "#E8465A")
+    P.rect(57, 70, 1, 22, "#FF8A98")
+    P.rect(59, 70, 1, 22, "#C13A4E")
+    P.rect(57, 92, 1, 2, "#E8465A")
+    P.rect(59, 92, 1, 2, "#C13A4E")
+
+    stars = [(41, 52), (50, 44), (44, 35), (55, 28), (64, 34), (59, 43), (69, 48), (74, 38)]
+    edges = ((0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 1), (4, 7), (7, 6))
+    for a, b in edges:
+        P.line(stars[a][0], stars[a][1], stars[b][0], stars[b][1], "#2F6BFF", 1)
     for x, y in stars:
         P.rect(x - 1, y, 3, 1, "#F3C969")
         P.rect(x, y - 1, 1, 3, "#F3C969")
         P.rect(x, y, 1, 1, "#FFF3CE")
-    P.rect(84, 24, 6, 1, "#A9C6FF")
-    P.rect(83, 25, 8, 1, "#A9C6FF")
-    P.rect(82, 26, 10, 2, "#A9C6FF")
-    P.rect(83, 28, 8, 1, "#A9C6FF")
-    P.rect(84, 29, 6, 1, "#A9C6FF")
-    P.rect(86, 26, 3, 2, "#070E22")
+    for x, y in ((38, 45), (67, 29), (52, 55), (76, 45)):
+        P.rect(x, y, 1, 1, "#6E8FFF")
+
+    for x, y, c in ((48, 62, "#F3C969"), (62, 58, "#5FD4FF"), (52, 50, "#F3C969"),
+                    (68, 64, "#A9C6FF"), (43, 47, "#5FD4FF"), (59, 56, "#F3C969")):
+        P.rect(x, y, 1, 1, c)
+    for x, y in ((48, 62), (59, 56)):
+        P.rect(x - 1, y, 3, 1, "#FFE6A6")
+        P.rect(x, y - 1, 1, 3, "#FFE6A6")
 
 
 def _eye(P):
@@ -1170,36 +1222,119 @@ def _eye(P):
         P.rect(x - 1, y + 1, 3, 1, "#F3C969")
 
 
+def _net(P):
+    nodes = [(13, 18), (23, 10), (9, 33), (97, 18), (87, 10), (101, 33), (12, 74), (100, 72)]
+    for a, b in ((0, 1), (0, 2), (3, 4), (3, 5)):
+        P.line(nodes[a][0], nodes[a][1], nodes[b][0], nodes[b][1], "#12264A", 1)
+    for x, y in nodes:
+        P.rect(x - 1, y - 1, 3, 3, "#153A78")
+        P.rect(x, y, 1, 1, "#5FD4FF")
+
+
+def _rune(P, cx, cy, rx, ry):
+    for k in range(90):
+        a = 2 * math.pi * k / 90
+        x, y = cx + int(rx * math.cos(a)), cy + int(ry * math.sin(a))
+        P.rect(x, y, 1, 1, "#16305A")
+    for k in range(0, 90, 12):
+        a = 2 * math.pi * k / 90
+        x, y = cx + int(rx * math.cos(a)), cy + int(ry * math.sin(a))
+        P.rect(x, y, 1, 1, "#C9923A")
+
+
+def _sword(P, hx, hy, tx, ty):
+    dx, dy = tx - hx, ty - hy
+    ln = math.hypot(dx, dy)
+    gx, gy = hx + dx * .12, hy + dy * .12
+    px, py = -dy / ln * 5, dx / ln * 5
+    P.line(hx, hy, tx, ty, "#4C74B4", 3)
+    P.line(hx, hy, tx, ty, "#B9CDF2", 1)
+    P.rect(tx - 1, ty - 1, 3, 3, "#EEF4FF")
+    P.line(gx - px, gy - py, gx + px, gy + py, "#C9923A", 2)
+    P.line(gx - px, gy - py, gx + px, gy + py, "#F3C969", 1)
+    P.line(hx, hy, gx, gy, "#8A5F22", 3)
+    P.line(hx, hy, gx, gy, "#C9923A", 1)
+    P.disc(hx, hy, 2, "#C9923A")
+    P.disc(hx, hy, 1, "#F3C969")
+
+
 def _shield(P):
-    fill, deep = "#12306A", "#0A1B3A"
-    ice, gold, cyan, red = "#A9C6FF", "#F3C969", "#5FD4FF", "#E8465A"
-    P.line(30, 17, 81, 76, "#3C5F9C", 4)
-    P.line(30, 17, 81, 76, "#DCE8FF", 2)
-    P.line(80, 17, 29, 76, "#3C5F9C", 4)
-    P.line(80, 17, 29, 76, "#DCE8FF", 2)
-    for x, y in ((30, 17), (80, 17)):
-        P.rect(x - 4, y, 9, 2, gold)
-        P.rect(x - 1, y - 4, 2, 4, "#8A5F22")
-    for y in range(28, 80):
-        hw = 23 if y < 50 else max(1, int(23 * (1 - (y - 50) / 31)))
-        P.rect(55 - hw, y, 2 * hw, 1, fill if y % 2 else "#143571")
-        P.rect(55 - hw, y, 2, 1, ice)
-        P.rect(55 + hw - 2, y, 2, 1, "#3C5F9C")
-    P.rect(32, 28, 46, 2, gold)
-    P.rect(53, 30, 4, 48, "#1E4488")
-    P.rect(54, 30, 1, 48, "#3C6BB0")
-    P.disc(45, 45, 7, deep)
-    P.disc(45, 45, 5, cyan)
-    P.disc(44, 44, 2, "#EEF4FF")
-    P.disc(65, 45, 7, deep)
-    P.disc(65, 45, 5, red)
-    P.disc(64, 44, 2, "#FFD9DE")
-    P.ring(45, 45, 8, "#2F6BFF")
-    P.ring(65, 45, 8, "#8A2333")
-    for x, y in ((38, 32), (72, 32), (38, 62), (72, 62)):
-        P.rect(x, y, 2, 2, gold)
-    P.rect(51, 66, 8, 1, "#C9923A")
-    P.rect(52, 68, 6, 1, "#C9923A")
+    gold, gold2 = "#F3C969", "#C9923A"
+    cyan, red = "#5FD4FF", "#E8465A"
+
+    def hw(y):
+        if y < 27:
+            return 0
+        if y <= 56:
+            return 25
+        t = (y - 56) / 26
+        return max(0, int(round(25 * (1 - t) ** 1.1)))
+
+    def field(y):
+        if y < 36:
+            return "#22509B"
+        if y < 48:
+            return "#1B4488"
+        if y < 62:
+            return "#153A78"
+        return "#0F2C60"
+
+    _sword(P, 20, 6, 88, 84)
+    _sword(P, 90, 6, 22, 84)
+
+    for y in range(27, 83):
+        w = hw(y)
+        if w <= 0:
+            continue
+        P.rect(55 - w, y, 2 * w, 1, gold2)
+        if w >= 2:
+            P.rect(55 - w + 1, y, 2 * w - 2, 1, gold)
+        if w >= 3:
+            P.rect(55 - w + 2, y, 2 * w - 4, 1, field(y))
+        if w >= 4:
+            P.rect(55 - w + 2, y, 1, 1, "#3C6BB0")
+            P.rect(55 + w - 3, y, 1, 1, "#0A1B3A")
+
+    P.rect(31, 28, 48, 5, "#0C2348")
+    P.rect(31, 28, 48, 1, gold)
+    P.rect(31, 32, 48, 1, gold2)
+    P.rect(55, 28, 1, 1, "#FFE6A6")
+    P.rect(54, 29, 3, 1, gold)
+    P.rect(53, 30, 5, 1, gold)
+    P.rect(54, 31, 3, 1, gold)
+    P.rect(55, 32, 1, 1, gold2)
+
+    for y in range(34, 78, 8):
+        w = hw(y)
+        if w >= 6:
+            P.rect(55 - w + 1, y, 2, 2, "#FFE6A6")
+            P.rect(55 + w - 3, y, 2, 2, "#FFE6A6")
+
+    P.rect(54, 34, 3, 41, "#1E4488")
+    P.rect(54, 34, 1, 41, "#3C6BB0")
+    P.rect(56, 34, 1, 41, "#0F2857")
+
+    for cx, mid, glow in ((45, "#2F6BFF", "#5FD4FF"), (65, "#A32036", "#FF8A98")):
+        P.disc(cx, 46, 9, "#0A1734")
+        P.disc(cx, 46, 7, mid)
+        P.disc(cx, 46, 4, glow)
+        P.disc(cx - 1, 45, 2, "#EEF4FF" if cx == 45 else "#FFD9DE")
+        P.ring(cx, 46, 9, gold)
+
+    P.rect(50, 45, 10, 2, "#2F6BFF")
+    P.rect(50, 45, 10, 1, "#A9C6FF")
+    P.rect(50, 46, 10, 1, "#5FD4FF")
+    P.rect(49, 44, 2, 3, "#5FD4FF")
+    P.rect(59, 44, 2, 3, "#5FD4FF")
+
+    w = hw(62)
+    P.rect(55 - w + 3, 62, 2 * w - 6, 1, gold2)
+    P.rect(55, 64, 1, 1, "#FFE6A6")
+    P.rect(54, 65, 3, 1, gold)
+    P.rect(55, 66, 1, 1, gold2)
+
+    for x, y, c in ((33, 38, cyan), (76, 38, red), (31, 56, cyan), (79, 56, red)):
+        P.rect(x, y, 1, 1, c)
 
 
 def _scene(kind, seed):
@@ -1223,6 +1358,8 @@ def _scene(kind, seed):
         _ground(P, 83, "#091830", "#12264A")
         _trail(P)
     elif kind == "book":
+        _comet(P, 32, 20)
+        _planet(P, 88, 21, 8)
         _ground(P, 83, "#081428", "#12264A")
         _book(P)
     elif kind == "eye":
@@ -1231,9 +1368,9 @@ def _scene(kind, seed):
         _ground(P, 86, "#081428", "#12264A")
         _eye(P)
     else:
-        P.disc(20, 22, 16, "#0C1E3E")
-        P.disc(94, 78, 18, "#0C1E3E")
+        _net(P)
         _ground(P, 86, "#081428", "#12264A")
+        _rune(P, 55, 86, 33, 4)
         _shield(P)
     return P.render()
 
