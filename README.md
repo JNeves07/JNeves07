@@ -4,8 +4,7 @@
 
 ## Sobre
 
-Desenvolvedor full-stack em Caxias (MA). Construo sistemas institucionais, APIs REST e interfaces web na Fábrica de Software da UniFacema.<br />
-Engenharia de Software (7º) e ADS (4º). Buscando estágio.
+Desenvolvedor full-stack em Caxias (MA). Construo sistemas institucionais, APIs REST e interfaces web na Fábrica de Software da UniFacema. Engenharia de Software (7º período) e ADS (4º). Buscando estágio.
 
 <p>
   <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP" />
@@ -25,22 +24,34 @@ Engenharia de Software (7º) e ADS (4º). Buscando estágio.
   <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
 </p>
 
-## Projetos em destaque
+## Projetos
+
+<p align="center"><em>Seis projetos, seis problemas resolvidos. Cada card leva ao repositório.</em></p>
 
 <p align="center">
-  <a href="https://github.com/JNeves07/Nebula"><img src="./profile/cards/11-repo-9.svg" width="49%" alt="Nebula: plataforma acadêmica modular em .NET 10" /></a>
-  <a href="https://github.com/JNeves07/Ariadne"><img src="./profile/cards/11-repo-1.svg" width="49%" alt="Ariadne: auditoria arquitetural de código Python" /></a>
-  <a href="https://github.com/JNeves07/Vigia"><img src="./profile/cards/11-repo-2.svg" width="49%" alt="Vigia: AIOps com previsão de violação de SLO" /></a>
-  <a href="https://github.com/JNeves07/Ponte"><img src="./profile/cards/11-repo-6.svg" width="49%" alt="Ponte: gateway multi-adquirente com idempotência" /></a>
+  <a href="https://github.com/JNeves07/Nebula"><img src="./profile/cards/13-pin-1.svg" width="48%" alt="Nebula, plataforma acadêmica modular em .NET 10" /></a>
+  <a href="https://github.com/JNeves07/Ariadne"><img src="./profile/cards/13-pin-2.svg" width="48%" alt="Ariadne, auditoria arquitetural de código Python" /></a>
 </p>
 
 <p align="center">
-  <strong>Outros projetos:</strong> <a href="https://github.com/JNeves07/Bussola">Bussola</a> · <a href="https://github.com/JNeves07/Farol">Farol</a> · <a href="https://github.com/JNeves07/Rastro">Rastro</a> · <a href="https://github.com/JNeves07/Juris-Lab">Juris-Lab</a> · <a href="https://github.com/JNeves07/VariantScope">VariantScope</a> · <a href="https://github.com/JNeves07/TrilhaCerta">TrilhaCerta</a> · <a href="https://github.com/JNeves07/astraverso">Astraverso</a> · <a href="https://github.com/JNeves07?tab=repositories">todos os repositórios</a>
+  <a href="https://github.com/JNeves07/Vigia"><img src="./profile/cards/13-pin-3.svg" width="48%" alt="Vigia, AIOps com previsão de violação de SLO" /></a>
+  <a href="https://github.com/JNeves07/Ponte"><img src="./profile/cards/13-pin-4.svg" width="48%" alt="Ponte, gateway multiadquirente com idempotência" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/JNeves07/Bussola"><img src="./profile/cards/13-pin-5.svg" width="48%" alt="Bussola, elasticidade-preço com simulação contrafactual" /></a>
+  <img src="./profile/cards/13-pin-6.svg" width="48%" alt="Retinova, triagem de retinopatia diabética por celular" />
+</p>
+
+<p align="center">
+  <strong>Outros projetos:</strong> <a href="https://github.com/JNeves07/Farol">Farol</a> · <a href="https://github.com/JNeves07/Rastro">Rastro</a> · <a href="https://github.com/JNeves07/Juris-Lab">Juris-Lab</a> · <a href="https://github.com/JNeves07/VariantScope">VariantScope</a> · <a href="https://github.com/JNeves07/TrilhaCerta">TrilhaCerta</a> · <a href="https://github.com/JNeves07/astraverso">Astraverso</a> · <a href="https://github.com/JNeves07?tab=repositories">todos os repositórios</a>
 </p>
 
 <p align="center">
   <strong>Em desenvolvimento:</strong> Retinova, triagem de retinopatia diabética por celular com câmera ao vivo, lente 3D e IA offline. Projeto para o Campus Mobile.
 </p>
+
+## Contato
 
 <p align="center">
   <a href="mailto:marcelejoao7@gmail.com"><img src="./profile/cards/12-link-1-email.svg" width="16%" alt="E-mail" /></a>

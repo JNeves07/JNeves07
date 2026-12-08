@@ -40,6 +40,8 @@ FONT_FILES = {
     "b7": ("Brico", "bricolage-grotesque-latin-700-normal.woff", 700, "normal"),
     "b8": ("Brico", "bricolage-grotesque-latin-800-normal.woff", 800, "normal"),
     "mo": ("Frag", "fragment-mono-latin-400-normal.woff", 400, "normal"),
+    "sr": ("Serif", "instrument-serif-latin-400-normal.woff", 400, "normal"),
+    "sri": ("Serif", "instrument-serif-latin-400-italic.woff", 400, "italic"),
 }
 _tt, _faces = {}, {}
 
@@ -76,6 +78,7 @@ def esc(s):
 
 BASE_CSS = """
 .b{font-family:'Brico',system-ui,sans-serif}.m{font-family:'Frag',ui-monospace,monospace}
+.sr{font-family:'Serif',Georgia,serif}.sri{font-family:'Serif',Georgia,serif;font-style:italic}
 .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
 .fade{animation:fade 1s ease both}@keyframes fade{from{opacity:0}}
 .pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.34,1.56,.64,1) both}@keyframes pop{from{opacity:0;transform:scale(.3)}}
@@ -828,6 +831,125 @@ def repos():
         doc(f"11-repo-{i + 1}.svg", W, H, body, css, fonts=("b5", "b8", "mo"))
 
 
+# ─────────── 13 · PINTEREST-STYLE PROJECT PINS ───────────
+PIN_W, PIN_H, PIN_CH = 440, 680, 396
+PAPER, PAPER_INK, PAPER_MUTE = "#F7F1E6", "#171412", "#4C453B"
+PAPER_LINK = "#3D372F"
+PIN_RED = "#E60023"
+PIN_LABEL = "#A8001A"
+PINS = [
+    ("Nebula", "Plataforma acadêmica", "Sistema modular em .NET 10 com identidade, marketplace e agenda.", "C#", "#68217A", "#232F6E", "nebula", True),
+    ("Ariadne", "Auditoria de código", "Grafo de dependências, ciclos e acoplamento semântico em Python.", "Python", "#3572A5", "#B4513A", "ariadne", True),
+    ("Vigia", "AIOps e SLO", "Previsão de violação de SLO, política auditável e auto-healing.", "Python", "#3572A5", "#1E5C4B", "vigia", True),
+    ("Ponte", "Pagamentos", "Idempotência, circuit breaker e conciliação entre adquirentes.", "Python", "#3572A5", "#C4922F", "ponte", True),
+    ("Bussola", "Precificação", "Elasticidade-preço com backdoor, bootstrap e simulação contrafactual.", "Python", "#3572A5", "#3B5A8C", "bussola", True),
+    ("Retinova", "Saúde móvel", "Triagem de retinopatia diabética por celular, com IA offline.", "Dart", "#00B4AB", "#0E6B6B", "retinova", False),
+]
+
+
+def _pin_motif(kind, w, ch):
+    c = PAPER
+    if kind == "nebula":
+        rnd = random.Random(3)
+        s = "".join(f'<circle cx="{rnd.uniform(22, w - 22):.0f}" cy="{rnd.uniform(22, ch - 104):.0f}" '
+                    f'r="{rnd.uniform(1, 3.1):.2f}" fill="{c}" opacity="{rnd.uniform(.22, .78):.2f}"/>' for _ in range(46))
+        s += "".join(f'<ellipse cx="{w / 2:.0f}" cy="{ch * .34:.0f}" rx="{92 + k * 48}" ry="{24 + k * 14}" stroke="{c}" '
+                     f'stroke-opacity=".2" stroke-width="1.2" transform="rotate({-18 + k * 9} {w / 2:.0f} {ch * .34:.0f})"/>' for k in range(3))
+        return s
+    if kind == "ariadne":
+        s = "".join(f'<path d="M-10 {58 + k * 33} C {w * .3:.0f} {28 + k * 33}, {w * .58:.0f} {128 + k * 33}, {w + 10} {58 + k * 33}" '
+                    f'stroke="{c}" stroke-opacity=".28" stroke-width="1.4"/>' for k in range(6))
+        for k in range(3):
+            s += f'<circle cx="{70 + k * 118}" cy="{88 + k * 52}" r="4.2" fill="{c}" opacity=".7"/>'
+        return s
+    if kind == "vigia":
+        cx, cy = w * .7, ch * .32
+        s = "".join(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{44 + k * 40}" stroke="{c}" stroke-opacity="{.3 - k * .05:.2f}" stroke-width="1.3"/>' for k in range(4))
+        s += (f'<path d="M{cx - 18:.0f} {cy + 12:.0f}L{cx + 132:.0f} {cy - 56:.0f}" stroke="{c}" stroke-opacity=".55" stroke-width="1.6"/>'
+              f'<circle cx="{cx + 132:.0f}" cy="{cy - 56:.0f}" r="4.5" fill="{c}" opacity=".8"/>'
+              f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="3" fill="{c}" opacity=".8"/>')
+        return s
+    if kind == "ponte":
+        y0, yc = ch * .62, ch * .2
+        s = f'<path d="M0 {y0:.0f} Q {w / 2:.0f} {yc:.0f} {w} {y0:.0f}" stroke="{c}" stroke-opacity=".55" stroke-width="2"/>'
+        s += f'<path d="M0 {y0:.0f}H{w}" stroke="{c}" stroke-opacity=".3" stroke-width="1.2"/>'
+        for x in range(22, w, 30):
+            t = x / w
+            y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * yc + t ** 2 * y0
+            s += f'<path d="M{x} {y:.0f}V{y0:.0f}" stroke="{c}" stroke-opacity=".24" stroke-width="1"/>'
+        return s
+    if kind == "bussola":
+        cx, cy = w * .5, ch * .38
+        s = (f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="96" stroke="{c}" stroke-opacity=".35" stroke-width="1.4"/>'
+             f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="64" stroke="{c}" stroke-opacity=".18" stroke-width="1.1"/>')
+        for a in range(0, 360, 45):
+            r0, r1 = (30, 90) if a % 90 == 0 else (48, 84)
+            s += (f'<path d="M{cx + r0 * math.cos(math.radians(a)):.1f} {cy + r0 * math.sin(math.radians(a)):.1f}'
+                  f'L{cx + r1 * math.cos(math.radians(a)):.1f} {cy + r1 * math.sin(math.radians(a)):.1f}" stroke="{c}" stroke-opacity=".4" stroke-width="1.6"/>')
+        s += f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="5" fill="{c}" opacity=".8"/>'
+        return s
+    # retinova
+    cx, cy = w * .5, ch * .38
+    s = (f'<path d="M{cx - 104:.0f} {cy:.0f}Q{cx:.0f} {cy - 74:.0f} {cx + 104:.0f} {cy:.0f}Q{cx:.0f} {cy + 74:.0f} {cx - 104:.0f} {cy:.0f}Z" '
+         f'stroke="{c}" stroke-opacity=".55" stroke-width="1.8"/>'
+         f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="36" stroke="{c}" stroke-opacity=".45" stroke-width="1.4"/>'
+         f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="11" fill="{c}" opacity=".75"/>')
+    for k in range(3):
+        y = cy - 26 + k * 26
+        s += f'<path d="M{cx - 118:.0f} {y:.0f}H{cx + 118:.0f}" stroke="{c}" stroke-opacity=".16" stroke-width="1"/>'
+    for sx, sy in ((-120, -82), (120, -82), (-120, 82), (120, 82)):
+        s += (f'<path d="M{cx + sx:.0f} {cy + sy - (12 if sy < 0 else -12):.0f}v{12 if sy < 0 else -12}" stroke="{c}" stroke-opacity=".45" stroke-width="2"/>'
+              f'<path d="M{cx + sx - (12 if sx < 0 else -12):.0f} {cy + sy:.0f}h{12 if sx < 0 else -12}" stroke="{c}" stroke-opacity=".45" stroke-width="2"/>')
+    return s
+
+
+def pins():
+    for i, (name, cat, desc, lang, lc, col, kind, live) in enumerate(PINS):
+        cw, ch = PIN_W, PIN_CH
+        cap = PIN_H - ch
+        lines, cur = [], ""
+        for wd in desc.split():
+            if tw("b5", (cur + " " + wd).strip(), 21) > cw - 60:
+                lines.append(cur.strip())
+                cur = wd
+            else:
+                cur += " " + wd
+        lines.append(cur.strip())
+        body = (f'<defs><clipPath id="p{i}"><rect width="{cw}" height="{PIN_H}" rx="24"/></clipPath>'
+                f'<linearGradient id="g{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/>'
+                f'<stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>'
+                f'<linearGradient id="ts{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/>'
+                f'<stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>'
+                f'<linearGradient id="bs{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/>'
+                f'<stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>'
+                f'<filter id="s{i}" x="-30%" y="-20%" width="160%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity=".26"/></filter></defs>'
+                f'<g class="rise" style="animation-delay:{i * .08:.2f}s"><g filter="url(#s{i})"><g clip-path="url(#p{i})">'
+                f'<rect width="{cw}" height="{ch}" fill="{col}"/><rect width="{cw}" height="{ch}" fill="url(#g{i})"/>'
+                f'<rect width="{cw}" height="132" fill="url(#ts{i})"/>'
+                f'<rect y="{ch - 176}" width="{cw}" height="176" fill="url(#bs{i})"/>'
+                + _pin_motif(kind, cw, ch) +
+                f'<text x="30" y="46" class="b" font-weight="600" font-size="16" letter-spacing="2.2" fill="{PAPER}">{i + 1:02d} / {len(PINS):02d}</text>'
+                f'<rect x="{cw - 106}" y="22" width="84" height="32" rx="16" fill="{PIN_RED}"/>'
+                f'<text x="{cw - 64}" y="43.5" text-anchor="middle" class="b" font-weight="700" font-size="14.5" fill="#fff">Salvar</text>'
+                f'<text x="30" y="{ch - 36}" class="sri" font-size="74" fill="{PAPER}">{esc(name)}</text>'
+                f'<rect y="{ch}" width="{cw}" height="{cap}" fill="{PAPER}"/>'
+                f'<text x="30" y="{ch + 36}" class="m" font-size="17" letter-spacing="2.2" fill="{PIN_LABEL}">PROJETO</text>'
+                f'<text x="30" y="{ch + 80}" class="b" font-weight="800" font-size="33" letter-spacing="-.6" fill="{PAPER_INK}">{esc(cat)}</text>')
+        for k, ln in enumerate(lines[:3]):
+            body += f'<text x="30" y="{ch + 116 + k * 26}" class="b" font-weight="500" font-size="21" fill="{PAPER_MUTE}">{esc(ln)}</text>'
+        body += (f'<rect x="30" y="{PIN_H - 56}" width="{cw - 60}" height="1" fill="#000" opacity=".1"/>'
+                 f'<circle cx="37" cy="{PIN_H - 26}" r="6" fill="{lc}"/>'
+                 f'<text x="53" y="{PIN_H - 21}" class="m" font-size="17" fill="{PAPER_MUTE}">{esc(lang)}</text>'
+                 + (f'<path d="M{cw - 42} {PIN_H - 31}l11 -11M{cw - 42} {PIN_H - 42}h11v11" stroke="{PAPER_LINK}" stroke-width="2"/>'
+                    f'<text x="{cw - 58}" y="{PIN_H - 21}" text-anchor="end" class="m" font-size="16" fill="{PAPER_LINK}">ver projeto</text>'
+                    if live else
+                    f'<text x="{cw - 30}" y="{PIN_H - 21}" text-anchor="end" class="m" font-size="13" letter-spacing=".8" fill="{PIN_LABEL}">EM DESENVOLVIMENTO</text>')
+                 + f'<rect x=".5" y=".5" width="{cw - 1}" height="{PIN_H - 1}" rx="24" stroke="#fff" stroke-opacity=".09"/>'
+                 + '</g></g></g>')
+        doc(f"13-pin-{i + 1}.svg", PIN_W, PIN_H, body, fonts=("b5", "b8", "mo", "sri"))
+    print(f"  13-pin-*.svg                  {len(PINS)} pins")
+
+
 # ─────────── 12 · CONNECT buttons + footer ───────────
 LINKS = [("gmail", "Email"), ("linkedin", "LinkedIn"), ("github", "GitHub"), ("githubpages", "Portfólio"),
          ("whatsapp", "WhatsApp"), ("astro", "Astraverso")]
@@ -862,4 +984,4 @@ if __name__ == "__main__":
     st = load_stats()
     av = header(st)
     about(av); stack(); stats_card(st); langs_card(st); streak_card(st); contrib(st)
-    activity(st); trophies(st); trajetoria(); repos(); connect()
+    activity(st); trophies(st); trajetoria(); repos(); pins(); connect()
