@@ -847,7 +847,7 @@ def connect():
         fname = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", lab.lower()).encode("ascii", "ignore").decode()).strip("-")
         (OUT / f"12-link-{i + 1}-{fname}.svg").write_text(svg, encoding="utf-8")
     W, H = 1280, 110
-    msg = "Obrigado pela visita — vamos construir algo que funcione de verdade."
+    msg = "Obrigado pela visita. Vamos construir algo que funcione de verdade."
     wpx = tw("mo", msg, 18)
     x = (W - wpx) / 2
     body = (f'<clipPath id="ft"><rect x="{x - 2:.0f}" y="36" width="{wpx + 4:.0f}" height="40" class="type"/></clipPath>'
