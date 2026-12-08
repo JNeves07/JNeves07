@@ -1327,10 +1327,10 @@ def connect():
     wpx = tw("mo", msg, 17.5)
     x = (W - wpx) / 2
     body = (card(W, H)
-            + f'<circle cx="{W / 2}" cy="40" r="16" fill="{PIN_RED}" opacity=".1" class="breathe"/>'
+            + f'<circle cx="{W / 2}" cy="40" r="16" fill="{RPG_RED}" opacity=".1" class="breathe"/>'
             + f'<rect x="56" y="40" width="{W / 2 - 80:.0f}" height="1" fill="{LINE}"/>'
             + f'<rect x="{W / 2 + 24:.0f}" y="40" width="{W / 2 - 80:.0f}" height="1" fill="{LINE}"/>'
-            + f'<rect x="{W / 2 - 5:.0f}" y="35" width="10" height="10" rx="2" transform="rotate(45 {W / 2} 40)" fill="{PIN_RED}"/>'
+            + f'<rect x="{W / 2 - 5:.0f}" y="35" width="10" height="10" rx="2" transform="rotate(45 {W / 2} 40)" fill="{RPG_RED}"/>'
             + f'<clipPath id="ft"><rect x="{x - 5:.0f}" y="58" width="{wpx + 10:.0f}" height="30" class="type"/></clipPath>'
             + f'<text x="{x:.0f}" y="80" class="m" font-size="17.5" fill="{MUTE}" clip-path="url(#ft)">{esc(msg)}</text>'
             + f'<text x="{W / 2}" y="108" text-anchor="middle" class="m fade" font-size="10.5" letter-spacing="1.6" fill="{DIM}" style="animation-delay:1.4s">João Marcelo · Caxias, MA · 2026</text>')
