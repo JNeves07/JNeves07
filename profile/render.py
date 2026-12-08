@@ -834,7 +834,7 @@ def repos():
 # ─────────── 13 · PINTEREST-STYLE PROJECT PINS ───────────
 PIN_W, PIN_H, PIN_CH = 440, 680, 396
 PAPER, PAPER_INK, PAPER_MUTE = "#F7F1E6", "#171412", "#4C453B"
-PAPER_LINK = "#3D372F"
+PAPER_LINK = "#2E2922"
 PIN_RED = "#E60023"
 PIN_LABEL = "#A8001A"
 PINS = [
@@ -933,7 +933,7 @@ def pins():
                 f'<text x="{cw - 64}" y="43.5" text-anchor="middle" class="b" font-weight="700" font-size="14.5" fill="#fff">Salvar</text>'
                 f'<text x="30" y="{ch - 36}" class="sri" font-size="74" fill="{PAPER}">{esc(name)}</text>'
                 f'<rect y="{ch}" width="{cw}" height="{cap}" fill="{PAPER}"/>'
-                f'<text x="30" y="{ch + 36}" class="m" font-size="17" letter-spacing="2.2" fill="{PIN_LABEL}">PROJETO</text>'
+                f'<text x="30" y="{ch + 36}" class="m" font-size="18" letter-spacing="2.2" fill="{PIN_LABEL}">PROJETO</text>'
                 f'<text x="30" y="{ch + 80}" class="b" font-weight="800" font-size="33" letter-spacing="-.6" fill="{PAPER_INK}">{esc(cat)}</text>')
         for k, ln in enumerate(lines[:3]):
             body += f'<text x="30" y="{ch + 116 + k * 26}" class="b" font-weight="500" font-size="21" fill="{PAPER_MUTE}">{esc(ln)}</text>'
@@ -941,7 +941,7 @@ def pins():
                  f'<circle cx="37" cy="{PIN_H - 26}" r="6" fill="{lc}"/>'
                  f'<text x="53" y="{PIN_H - 21}" class="m" font-size="17" fill="{PAPER_MUTE}">{esc(lang)}</text>'
                  + (f'<path d="M{cw - 42} {PIN_H - 31}l11 -11M{cw - 42} {PIN_H - 42}h11v11" stroke="{PAPER_LINK}" stroke-width="2"/>'
-                    f'<text x="{cw - 58}" y="{PIN_H - 21}" text-anchor="end" class="m" font-size="16" fill="{PAPER_LINK}">ver projeto</text>'
+                    f'<text x="{cw - 58}" y="{PIN_H - 21}" text-anchor="end" class="m" font-size="16.5" fill="{PAPER_LINK}">ver projeto</text>'
                     if live else
                     f'<text x="{cw - 30}" y="{PIN_H - 21}" text-anchor="end" class="m" font-size="13" letter-spacing=".8" fill="{PIN_LABEL}">EM DESENVOLVIMENTO</text>')
                  + f'<rect x=".5" y=".5" width="{cw - 1}" height="{PIN_H - 1}" rx="24" stroke="#fff" stroke-opacity=".09"/>'
