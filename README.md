@@ -1,38 +1,41 @@
+<div align="center">
+  <img src="./profile/cards/01-header.svg" width="100%" alt="João Marcelo, desenvolvedor full-stack" />
+</div>
+
 <p align="center">
-  <img src="./profile/cards/01-header.svg" width="100%" alt="João Marcelo — desenvolvedor full-stack" />
+  Desenvolvedor full-stack em Caxias (MA). Construo sistemas institucionais, APIs REST e interfaces web na Fábrica de Software da UniFacema. Engenharia de Software (7º) e ADS (4º). Buscando estágio.
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=JNeves07&label=VISITAS%20NO%20PERFIL&color=4F7CFF&style=flat-square" alt="Visitas no perfil" />
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP" />
+  <img src="https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/C%23%20%2F%20.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="C# e .NET" />
+  <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux" />
+  <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+</p>
+
+## Projetos em destaque
+
+<p align="center">
+  <a href="https://github.com/JNeves07/Nebula"><img src="./profile/cards/11-repo-9.svg" width="49%" alt="Nebula: plataforma acadêmica modular em .NET 10" /></a>
+  <a href="https://github.com/JNeves07/Ariadne"><img src="./profile/cards/11-repo-1.svg" width="49%" alt="Ariadne: auditoria arquitetural de código Python" /></a>
+  <a href="https://github.com/JNeves07/Vigia"><img src="./profile/cards/11-repo-2.svg" width="49%" alt="Vigia: AIOps com previsão de violação de SLO" /></a>
+  <a href="https://github.com/JNeves07/Ponte"><img src="./profile/cards/11-repo-6.svg" width="49%" alt="Ponte: gateway multi-adquirente com idempotência" /></a>
 </p>
 
 <p align="center">
-  <img src="./profile/cards/02-about.svg" width="100%" alt="Sobre mim, em formato de conversa" />
+  <strong>Outros projetos:</strong> <a href="https://github.com/JNeves07/Bussola">Bussola</a> · <a href="https://github.com/JNeves07/Farol">Farol</a> · <a href="https://github.com/JNeves07/Rastro">Rastro</a> · <a href="https://github.com/JNeves07/Juris-Lab">Juris-Lab</a> · <a href="https://github.com/JNeves07/VariantScope">VariantScope</a> · <a href="https://github.com/JNeves07/astraverso">Astraverso</a> · <a href="https://github.com/JNeves07?tab=repositories">todos os repositórios</a>
 </p>
 
 <p align="center">
-  <img src="./profile/cards/03-stack.svg" width="100%" alt="Stack de tecnologias" />
-</p>
-
-<p align="center">
-  <img src="./profile/cards/04-stats.svg" width="49%" alt="Estatísticas do GitHub" />
-  <img src="./profile/cards/04-languages.svg" width="49%" alt="Linguagens mais usadas" />
-</p>
-
-<p align="center">
-  <img src="./profile/cards/05-streak.svg" width="100%" alt="Sequência de contribuições" />
-</p>
-
-<p align="center">
-  <img src="./profile/cards/06-contributions.svg" width="100%" alt="Calendário de contribuições do último ano" />
-</p>
-
-<p align="center">
-  <img src="./profile/cards/07-activity.svg" width="100%" alt="Atividade de contribuições nos últimos 60 dias" />
-</p>
-
-<p align="center">
-  <img src="./profile/cards/08-trophies.svg" width="100%" alt="Marcos no GitHub" />
+  <strong>Em desenvolvimento:</strong> Retinova, triagem de retinopatia diabética por celular com câmera ao vivo, lente 3D e IA offline. Projeto para o Campus Mobile.
 </p>
 
 <p align="center">
@@ -40,16 +43,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JNeves07/Ariadne"><img src="./profile/cards/11-repo-1.svg" width="49%" alt="Ariadne" /></a>
-  <a href="https://github.com/JNeves07/Vigia"><img src="./profile/cards/11-repo-2.svg" width="49%" alt="Vigia" /></a>
-  <a href="https://github.com/JNeves07/Bussola"><img src="./profile/cards/11-repo-3.svg" width="49%" alt="Bussola" /></a>
-  <a href="https://github.com/JNeves07/Farol"><img src="./profile/cards/11-repo-4.svg" width="49%" alt="Farol" /></a>
-  <a href="https://github.com/JNeves07/Rastro"><img src="./profile/cards/11-repo-5.svg" width="49%" alt="Rastro" /></a>
-  <a href="https://github.com/JNeves07/Ponte"><img src="./profile/cards/11-repo-6.svg" width="49%" alt="Ponte" /></a>
-  <a href="https://github.com/JNeves07/Juris-Lab"><img src="./profile/cards/11-repo-7.svg" width="49%" alt="Juris-Lab" /></a>
-  <a href="https://github.com/JNeves07/VariantScope"><img src="./profile/cards/11-repo-8.svg" width="49%" alt="VariantScope" /></a>
-  <a href="https://github.com/JNeves07/Nebula"><img src="./profile/cards/11-repo-9.svg" width="49%" alt="Nebula" /></a>
-  <a href="https://github.com/JNeves07/astraverso"><img src="./profile/cards/11-repo-10.svg" width="49%" alt="Astraverso" /></a>
+  <img src="./profile/cards/06-contributions.svg" width="100%" alt="Calendário de contribuições do último ano" />
 </p>
 
 <p align="center">
@@ -65,4 +59,4 @@
   <img src="./profile/cards/12-footer.svg" width="100%" alt="Obrigado pela visita" />
 </p>
 
-<!-- Cards animados desenhados por profile/render.py e atualizados todos os dias por .github/workflows/profile-cards.yml -->
+<!-- Cards gerados por profile/render.py e atualizados todos os dias por .github/workflows/profile-cards.yml -->
