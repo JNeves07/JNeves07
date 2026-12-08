@@ -839,11 +839,11 @@ PIN_RED = "#E60023"
 PIN_LABEL = "#A8001A"
 PINS = [
     ("Nebula", "Plataforma acadêmica", "Sistema modular em .NET 10 com identidade, marketplace e agenda.", "C#", "#68217A", "#232F6E", "nebula", True),
-    ("Ariadne", "Auditoria de código", "Grafo de dependências, ciclos e acoplamento semântico em Python.", "Python", "#3572A5", "#B4513A", "ariadne", True),
-    ("Vigia", "AIOps e SLO", "Previsão de violação de SLO, política auditável e auto-healing.", "Python", "#3572A5", "#1E5C4B", "vigia", True),
-    ("Ponte", "Pagamentos", "Idempotência, circuit breaker e conciliação entre adquirentes.", "Python", "#3572A5", "#C4922F", "ponte", True),
-    ("Bussola", "Precificação", "Elasticidade-preço com backdoor, bootstrap e simulação contrafactual.", "Python", "#3572A5", "#3B5A8C", "bussola", True),
-    ("Retinova", "Saúde móvel", "Triagem de retinopatia diabética por celular, com IA offline.", "Dart", "#00B4AB", "#0E6B6B", "retinova", False),
+    ("Ariadne", "Auditoria de código", "Grafo de dependências, ciclos e acoplamento semântico em Python.", "Python", "#3572A5", "#2E5EA8", "ariadne", True),
+    ("Vigia", "AIOps e SLO", "Previsão de violação de SLO, política auditável e auto-healing.", "Python", "#3572A5", "#17606B", "vigia", True),
+    ("Ponte", "Pagamentos", "Idempotência, circuit breaker e conciliação entre adquirentes.", "Python", "#3572A5", "#A6502E", "ponte", True),
+    ("Bussola", "Precificação", "Elasticidade-preço com backdoor, bootstrap e simulação contrafactual.", "Python", "#3572A5", "#46627F", "bussola", True),
+    ("Retinova", "Saúde móvel", "Triagem de retinopatia diabética por celular, com IA offline.", "Dart", "#00B4AB", "#8E1B2E", "retinova", False),
 ]
 
 
@@ -968,13 +968,20 @@ def connect():
                + face("b7", lab + "in") + BASE_CSS + css + REDUCED + f"</style>{body}</svg>")
         fname = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", lab.lower()).encode("ascii", "ignore").decode()).strip("-")
         (OUT / f"12-link-{i + 1}-{fname}.svg").write_text(svg, encoding="utf-8")
-    W, H = 1280, 110
-    msg = "Obrigado pela visita. Vamos construir algo que funcione de verdade."
-    wpx = tw("mo", msg, 18)
+    W, H = 1280, 132
+    msg = "Obrigado pela visita. Nos vemos no próximo commit."
+    wpx = tw("mo", msg, 17.5)
     x = (W - wpx) / 2
-    body = (f'<clipPath id="ft"><rect x="{x - 2:.0f}" y="36" width="{wpx + 4:.0f}" height="40" class="type"/></clipPath>'
-            f'<text x="{x:.0f}" y="62" class="m" font-size="18" fill="{MUTE}" clip-path="url(#ft)">{esc(msg)}</text>')
-    css = f".type{{transform-box:fill-box;transform-origin:left;animation:type 4s steps({len(msg)}) infinite alternate}}@keyframes type{{from{{transform:scaleX(0)}}55%,to{{transform:scaleX(1)}}}}"
+    body = (card(W, H)
+            + f'<circle cx="{W / 2}" cy="40" r="16" fill="{PIN_RED}" opacity=".1" class="breathe"/>'
+            + f'<rect x="56" y="40" width="{W / 2 - 80:.0f}" height="1" fill="{LINE}"/>'
+            + f'<rect x="{W / 2 + 24:.0f}" y="40" width="{W / 2 - 80:.0f}" height="1" fill="{LINE}"/>'
+            + f'<rect x="{W / 2 - 5:.0f}" y="35" width="10" height="10" rx="2" transform="rotate(45 {W / 2} 40)" fill="{PIN_RED}"/>'
+            + f'<clipPath id="ft"><rect x="{x - 5:.0f}" y="58" width="{wpx + 10:.0f}" height="30" class="type"/></clipPath>'
+            + f'<text x="{x:.0f}" y="80" class="m" font-size="17.5" fill="{MUTE}" clip-path="url(#ft)">{esc(msg)}</text>'
+            + f'<text x="{W / 2}" y="108" text-anchor="middle" class="m fade" font-size="10.5" letter-spacing="1.6" fill="{DIM}" style="animation-delay:1.4s">João Marcelo · Caxias, MA · 2026</text>')
+    css = (f".type{{transform-box:fill-box;transform-origin:left;animation:type 2.8s steps({len(msg)}) .2s both}}"
+           "@keyframes type{from{transform:scaleX(0)}}to{transform:scaleX(1)}}")
     doc("12-footer.svg", W, H, body, css, fonts=("mo",))
     print(f"  12-link-*.svg                {len(LINKS)} buttons")
 

@@ -4,7 +4,7 @@
 
 ## Sobre
 
-Desenvolvedor full-stack em Caxias (MA). Construo sistemas institucionais, APIs REST e interfaces web na Fábrica de Software da UniFacema. Engenharia de Software (7º período) e ADS (4º). Buscando estágio.
+Desenvolvedor full-stack em Caxias (MA). Construo sistemas institucionais, APIs REST e interfaces web na Fábrica de Software da UniFacema. Engenharia de Software (7º período) e ADS (4º). Buscando estágio. Fora do código, RPG de mesa, anime e o humor do Deadpool.
 
 <p>
   <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP" />
@@ -26,7 +26,7 @@ Desenvolvedor full-stack em Caxias (MA). Construo sistemas institucionais, APIs 
 
 ## Projetos
 
-<p align="center"><em>Seis projetos, seis problemas resolvidos. Cada card leva ao repositório.</em></p>
+<p align="center"><em>Seis projetos, seis missões. Cada card leva ao repositório.</em></p>
 
 <p align="center">
   <a href="https://github.com/JNeves07/Nebula"><img src="./profile/cards/13-pin-1.svg" width="48%" alt="Nebula, plataforma acadêmica modular em .NET 10" /></a>
@@ -54,12 +54,15 @@ Desenvolvedor full-stack em Caxias (MA). Construo sistemas institucionais, APIs 
 ## Contato
 
 <p align="center">
-  <a href="mailto:marcelejoao7@gmail.com"><img src="./profile/cards/12-link-1-email.svg" width="16%" alt="E-mail" /></a>
-  <a href="https://www.linkedin.com/in/joao-marcele-a30407336/"><img src="./profile/cards/12-link-2-linkedin.svg" width="16%" alt="LinkedIn" /></a>
-  <a href="https://github.com/JNeves07"><img src="./profile/cards/12-link-3-github.svg" width="16%" alt="GitHub" /></a>
-  <a href="https://jneves07.github.io"><img src="./profile/cards/12-link-4-portfolio.svg" width="16%" alt="Portfólio" /></a>
-  <a href="https://wa.me/5599981897798"><img src="./profile/cards/12-link-5-whatsapp.svg" width="16%" alt="WhatsApp" /></a>
-  <a href="https://jneves07.github.io/astraverso/"><img src="./profile/cards/12-link-6-astraverso.svg" width="16%" alt="Astraverso" /></a>
+  <a href="mailto:marcelejoao7@gmail.com"><img src="./profile/cards/12-link-1-email.svg" width="31%" alt="E-mail" /></a>
+  <a href="https://www.linkedin.com/in/joao-marcele-a30407336/"><img src="./profile/cards/12-link-2-linkedin.svg" width="31%" alt="LinkedIn" /></a>
+  <a href="https://github.com/JNeves07"><img src="./profile/cards/12-link-3-github.svg" width="31%" alt="GitHub" /></a>
+</p>
+
+<p align="center">
+  <a href="https://jneves07.github.io"><img src="./profile/cards/12-link-4-portfolio.svg" width="31%" alt="Portfólio" /></a>
+  <a href="https://wa.me/5599981897798"><img src="./profile/cards/12-link-5-whatsapp.svg" width="31%" alt="WhatsApp" /></a>
+  <a href="https://jneves07.github.io/astraverso/"><img src="./profile/cards/12-link-6-astraverso.svg" width="31%" alt="Astraverso" /></a>
 </p>
 
 <div align="center">
