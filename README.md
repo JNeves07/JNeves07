@@ -26,29 +26,33 @@ Desenvolvedor full-stack em Caxias (MA). Construo sistemas institucionais, APIs 
 
 ## Projetos
 
-<p align="center"><em>Seis projetos, seis missões. Cada card leva ao repositório.</em></p>
+<p align="center"><em>Sete projetos, sete missões. Os cards levam ao repositório quando ele é público.</em></p>
 
 <p align="center">
-  <a href="https://github.com/JNeves07/Nebula"><img src="./profile/cards/13-pin-1.svg" width="48%" alt="Nebula, plataforma acadêmica modular em .NET 10" /></a>
-  <a href="https://github.com/JNeves07/Ariadne"><img src="./profile/cards/13-pin-2.svg" width="48%" alt="Ariadne, auditoria arquitetural de código Python" /></a>
+  <a href="https://github.com/JNeves07/Juris-Lab"><img src="./profile/cards/13-pin-1.svg" width="48%" alt="Juris-Lab, busca e organização de jurisprudência" /></a>
+  <a href="https://github.com/JNeves07/VariantScope"><img src="./profile/cards/13-pin-2.svg" width="48%" alt="VariantScope, evidências de variantes genômicas" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/JNeves07/Vigia"><img src="./profile/cards/13-pin-3.svg" width="48%" alt="Vigia, AIOps com previsão de violação de SLO" /></a>
-  <a href="https://github.com/JNeves07/Ponte"><img src="./profile/cards/13-pin-4.svg" width="48%" alt="Ponte, gateway multiadquirente com idempotência" /></a>
+  <a href="https://github.com/JNeves07/Nebula"><img src="./profile/cards/13-pin-3.svg" width="48%" alt="Nebula, plataforma acadêmica modular em .NET 10" /></a>
+  <a href="https://github.com/JNeves07/TrilhaCerta"><img src="./profile/cards/13-pin-4.svg" width="48%" alt="Trilha Certa, tutor adaptativo inclusivo e offline" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/JNeves07/Bussola"><img src="./profile/cards/13-pin-5.svg" width="48%" alt="Bussola, elasticidade-preço com simulação contrafactual" /></a>
+  <a href="https://github.com/JNeves07/astraverso"><img src="./profile/cards/13-pin-5.svg" width="48%" alt="Astraverso, loja do universo literário em Astro" /></a>
   <img src="./profile/cards/13-pin-6.svg" width="48%" alt="Retinova, triagem de retinopatia diabética por celular" />
 </p>
 
 <p align="center">
-  <strong>Outros projetos:</strong> <a href="https://github.com/JNeves07/Farol">Farol</a> · <a href="https://github.com/JNeves07/Rastro">Rastro</a> · <a href="https://github.com/JNeves07/Juris-Lab">Juris-Lab</a> · <a href="https://github.com/JNeves07/VariantScope">VariantScope</a> · <a href="https://github.com/JNeves07/TrilhaCerta">TrilhaCerta</a> · <a href="https://github.com/JNeves07/astraverso">Astraverso</a> · <a href="https://github.com/JNeves07?tab=repositories">todos os repositórios</a>
+  <img src="./profile/cards/13-pin-7.svg" width="48%" alt="Aegis Twin Core, defesa de APIs críticas com Envoy e eBPF" />
 </p>
 
 <p align="center">
-  <strong>Em desenvolvimento:</strong> Retinova, triagem de retinopatia diabética por celular com câmera ao vivo, lente 3D e IA offline. Projeto para o Campus Mobile.
+  <strong>Outros projetos:</strong> <a href="https://github.com/JNeves07/Ariadne">Ariadne</a> · <a href="https://github.com/JNeves07/Vigia">Vigia</a> · <a href="https://github.com/JNeves07/Ponte">Ponte</a> · <a href="https://github.com/JNeves07/Bussola">Bússola</a> · <a href="https://github.com/JNeves07/Farol">Farol</a> · <a href="https://github.com/JNeves07/Rastro">Rastro</a> · <a href="https://github.com/JNeves07?tab=repositories">todos os repositórios</a>
+</p>
+
+<p align="center">
+  <strong>Em desenvolvimento:</strong> Retinova, triagem de retinopatia diabética com câmera ao vivo e IA offline, e Aegis Twin Core, defesa de APIs críticas com grafo de intenção, Envoy, eBPF e aprendizado federado com privacidade.
 </p>
 
 ## Contato

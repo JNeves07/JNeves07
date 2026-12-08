@@ -42,6 +42,8 @@ FONT_FILES = {
     "mo": ("Frag", "fragment-mono-latin-400-normal.woff", 400, "normal"),
     "sr": ("Serif", "instrument-serif-latin-400-normal.woff", 400, "normal"),
     "sri": ("Serif", "instrument-serif-latin-400-italic.woff", 400, "italic"),
+    "px": ("Pixel", "silkscreen-regular.ttf", 400, "normal"),
+    "pxb": ("Pixel", "silkscreen-bold.ttf", 700, "normal"),
 }
 _tt, _faces = {}, {}
 
@@ -831,123 +833,475 @@ def repos():
         doc(f"11-repo-{i + 1}.svg", W, H, body, css, fonts=("b5", "b8", "mo"))
 
 
-# ─────────── 13 · PINTEREST-STYLE PROJECT PINS ───────────
-PIN_W, PIN_H, PIN_CH = 440, 680, 396
-PAPER, PAPER_INK, PAPER_MUTE = "#F7F1E6", "#171412", "#4C453B"
-PAPER_LINK = "#2E2922"
-PIN_RED = "#E60023"
-PIN_LABEL = "#A8001A"
+# ─────────── 13 · RPG PROJECT CARDS ───────────
+PIN_W, PIN_H, PIN_ART = 440, 680, 396
+RPG_SKY = "#070E22"
+RPG_PANEL = "#0A1730"
+RPG_PANEL2 = "#0D1E3D"
+RPG_LINE = "#203A63"
+RPG_BLUE = "#2F6BFF"
+RPG_CYAN = "#5FD4FF"
+RPG_ICE = "#A9C6FF"
+RPG_TEXT = "#EEF4FF"
+RPG_MUTE = "#9FB6DE"
+RPG_GOLD = "#F3C969"
+RPG_GOLD2 = "#C9923A"
+RPG_RED = "#E8465A"
+
 PINS = [
-    ("Nebula", "Plataforma acadêmica", "Sistema modular em .NET 10 com identidade, marketplace e agenda.", "C#", "#68217A", "#232F6E", "nebula", True),
-    ("Ariadne", "Auditoria de código", "Grafo de dependências, ciclos e acoplamento semântico em Python.", "Python", "#3572A5", "#2E5EA8", "ariadne", True),
-    ("Vigia", "AIOps e SLO", "Previsão de violação de SLO, política auditável e auto-healing.", "Python", "#3572A5", "#17606B", "vigia", True),
-    ("Ponte", "Pagamentos", "Idempotência, circuit breaker e conciliação entre adquirentes.", "Python", "#3572A5", "#A6502E", "ponte", True),
-    ("Bussola", "Precificação", "Elasticidade-preço com backdoor, bootstrap e simulação contrafactual.", "Python", "#3572A5", "#46627F", "bussola", True),
-    ("Retinova", "Saúde móvel", "Triagem de retinopatia diabética por celular, com IA offline.", "Dart", "#00B4AB", "#8E1B2E", "retinova", False),
+    ("Juris-Lab", "Legal tech", "Busca e organização de jurisprudência com filtros combináveis e rastreabilidade.",
+     "Python", "#3572A5", ["FastAPI", "PostgreSQL", "Docker"], "scales", True),
+    ("VariantScope", "Genômica", "Evidências de variantes genômicas cruzando ClinVar, PubMed e ClinicalTrials.",
+     "Python", "#3572A5", ["FastAPI", "Docker", "Vercel"], "flask", True),
+    ("Nebula", "Plataforma acadêmica", "Sistema modular em .NET 10 com identidade, marketplace e agenda.",
+     "C#", "#68217A", [".NET", "SQLite", "JWT"], "castle", True),
+    ("Trilha Certa", "Educação inclusiva", "Tutor adaptativo offline com roteamento por incerteza e SMS.",
+     "JavaScript", "#F1E05A", ["Offline", "SMS", "PWA"], "trail", True),
+    ("Astraverso", "Literatura", "Loja oficial do universo literário Astraverso, em Astro e GitHub Pages.",
+     "Astro", "#BC52EE", ["Astro", "TypeScript", "Pages"], "book", True),
+    ("Retinova", "Saúde móvel", "Triagem de retinopatia diabética por celular, com IA offline.",
+     "Dart", "#00B4AB", ["Dart", "Flutter", "IA offline"], "eye", False),
+    ("Aegis Twin Core", "Segurança de APIs", "Grafo de intenção, Envoy, eBPF e aprendizado federado com privacidade.",
+     "Python", "#3572A5", ["Envoy", "eBPF", "Federação"], "shield", False),
 ]
 
 
-def _pin_motif(kind, w, ch):
-    c = PAPER
-    if kind == "nebula":
-        rnd = random.Random(3)
-        s = "".join(f'<circle cx="{rnd.uniform(22, w - 22):.0f}" cy="{rnd.uniform(22, ch - 104):.0f}" '
-                    f'r="{rnd.uniform(1, 3.1):.2f}" fill="{c}" opacity="{rnd.uniform(.22, .78):.2f}"/>' for _ in range(46))
-        s += "".join(f'<ellipse cx="{w / 2:.0f}" cy="{ch * .34:.0f}" rx="{92 + k * 48}" ry="{24 + k * 14}" stroke="{c}" '
-                     f'stroke-opacity=".2" stroke-width="1.2" transform="rotate({-18 + k * 9} {w / 2:.0f} {ch * .34:.0f})"/>' for k in range(3))
-        return s
-    if kind == "ariadne":
-        s = "".join(f'<path d="M-10 {58 + k * 33} C {w * .3:.0f} {28 + k * 33}, {w * .58:.0f} {128 + k * 33}, {w + 10} {58 + k * 33}" '
-                    f'stroke="{c}" stroke-opacity=".28" stroke-width="1.4"/>' for k in range(6))
-        for k in range(3):
-            s += f'<circle cx="{70 + k * 118}" cy="{88 + k * 52}" r="4.2" fill="{c}" opacity=".7"/>'
-        return s
-    if kind == "vigia":
-        cx, cy = w * .7, ch * .32
-        s = "".join(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{44 + k * 40}" stroke="{c}" stroke-opacity="{.3 - k * .05:.2f}" stroke-width="1.3"/>' for k in range(4))
-        s += (f'<path d="M{cx - 18:.0f} {cy + 12:.0f}L{cx + 132:.0f} {cy - 56:.0f}" stroke="{c}" stroke-opacity=".55" stroke-width="1.6"/>'
-              f'<circle cx="{cx + 132:.0f}" cy="{cy - 56:.0f}" r="4.5" fill="{c}" opacity=".8"/>'
-              f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="3" fill="{c}" opacity=".8"/>')
-        return s
-    if kind == "ponte":
-        y0, yc = ch * .62, ch * .2
-        s = f'<path d="M0 {y0:.0f} Q {w / 2:.0f} {yc:.0f} {w} {y0:.0f}" stroke="{c}" stroke-opacity=".55" stroke-width="2"/>'
-        s += f'<path d="M0 {y0:.0f}H{w}" stroke="{c}" stroke-opacity=".3" stroke-width="1.2"/>'
-        for x in range(22, w, 30):
-            t = x / w
-            y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * yc + t ** 2 * y0
-            s += f'<path d="M{x} {y:.0f}V{y0:.0f}" stroke="{c}" stroke-opacity=".24" stroke-width="1"/>'
-        return s
-    if kind == "bussola":
-        cx, cy = w * .5, ch * .38
-        s = (f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="96" stroke="{c}" stroke-opacity=".35" stroke-width="1.4"/>'
-             f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="64" stroke="{c}" stroke-opacity=".18" stroke-width="1.1"/>')
-        for a in range(0, 360, 45):
-            r0, r1 = (30, 90) if a % 90 == 0 else (48, 84)
-            s += (f'<path d="M{cx + r0 * math.cos(math.radians(a)):.1f} {cy + r0 * math.sin(math.radians(a)):.1f}'
-                  f'L{cx + r1 * math.cos(math.radians(a)):.1f} {cy + r1 * math.sin(math.radians(a)):.1f}" stroke="{c}" stroke-opacity=".4" stroke-width="1.6"/>')
-        s += f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="5" fill="{c}" opacity=".8"/>'
-        return s
-    # retinova
-    cx, cy = w * .5, ch * .38
-    s = (f'<path d="M{cx - 104:.0f} {cy:.0f}Q{cx:.0f} {cy - 74:.0f} {cx + 104:.0f} {cy:.0f}Q{cx:.0f} {cy + 74:.0f} {cx - 104:.0f} {cy:.0f}Z" '
-         f'stroke="{c}" stroke-opacity=".55" stroke-width="1.8"/>'
-         f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="36" stroke="{c}" stroke-opacity=".45" stroke-width="1.4"/>'
-         f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="11" fill="{c}" opacity=".75"/>')
+class _Pix:
+    """Grade de pixels 16-bit desenhada com retângulos SVG fundidos."""
+
+    def __init__(self, w, h, px):
+        self.w, self.h, self.px, self.d = w, h, px, {}
+
+    def rect(self, x, y, w, h, c):
+        for yy in range(int(y), int(y + h)):
+            for xx in range(int(x), int(x + w)):
+                if 0 <= xx < self.w and 0 <= yy < self.h:
+                    self.d[(xx, yy)] = c
+
+    def disc(self, cx, cy, r, c):
+        rr = r * r
+        for y in range(int(cy - r), int(cy + r) + 1):
+            for x in range(int(cx - r), int(cx + r) + 1):
+                if (x - cx) ** 2 + (y - cy) ** 2 <= rr and 0 <= x < self.w and 0 <= y < self.h:
+                    self.d[(x, y)] = c
+
+    def ring(self, cx, cy, r, c):
+        inner = (r - 1.2) ** 2
+        outer = r * r
+        for y in range(int(cy - r), int(cy + r) + 1):
+            for x in range(int(cx - r), int(cx + r) + 1):
+                d = (x - cx) ** 2 + (y - cy) ** 2
+                if inner < d <= outer and 0 <= x < self.w and 0 <= y < self.h:
+                    self.d[(x, y)] = c
+
+    def line(self, x0, y0, x1, y1, c, t=1):
+        x0, y0, x1, y1 = int(x0), int(y0), int(x1), int(y1)
+        dx, dy = abs(x1 - x0), -abs(y1 - y0)
+        sx, sy = (1 if x0 < x1 else -1), (1 if y0 < y1 else -1)
+        err = dx + dy
+        while True:
+            self.rect(x0 - t // 2, y0 - t // 2, t, t, c)
+            if x0 == x1 and y0 == y1:
+                break
+            e2 = 2 * err
+            if e2 >= dy:
+                err += dy
+                x0 += sx
+            if e2 <= dx:
+                err += dx
+                y0 += sy
+
+    def render(self):
+        d = dict(self.d)
+        out = []
+        for y in range(self.h):
+            x = 0
+            while x < self.w:
+                c = d.get((x, y))
+                if not c:
+                    x += 1
+                    continue
+                x2 = x
+                while d.get((x2 + 1, y)) == c:
+                    x2 += 1
+                y2 = y
+                while all(d.get((xx, y2 + 1)) == c for xx in range(x, x2 + 1)):
+                    y2 += 1
+                for yy in range(y, y2 + 1):
+                    for xx in range(x, x2 + 1):
+                        d.pop((xx, yy), None)
+                out.append(f'<rect x="{x * self.px}" y="{y * self.px}" width="{(x2 - x + 1) * self.px}" height="{(y2 - y + 1) * self.px}" fill="{c}"/>')
+                x = x2 + 1
+        return "".join(out)
+
+
+def _sky(P, seed=1):
+    bands = [("#060C1C", 0, 13), ("#081228", 13, 27), ("#0A1734", 27, 41),
+             ("#0D1F44", 41, 55), ("#102752", 55, 70), ("#13305F", 70, 99)]
+    for c, y0, y1 in bands:
+        P.rect(0, y0, P.w, y1 - y0, c)
+    for c, y0, _ in bands[1:]:
+        for x in range(0, P.w, 2):
+            P.rect(x, y0 - 1, 1, 1, c)
+    rnd = random.Random(seed)
+    cols = ["#2A4474", "#3C5F9C", "#6E8FFF", "#A9C6FF", "#F3C969"]
+    for _ in range(54):
+        x, y = rnd.randrange(0, P.w), rnd.randrange(0, 74)
+        c = rnd.choice(cols)
+        w = 1 if rnd.random() < .8 else 2
+        P.rect(x, y, w, 1, c)
+        if rnd.random() < .1:
+            P.rect(x - 1, y, 3, 1, c)
+            P.rect(x, y - 1, 1, 3, c)
+
+
+def _ground(P, base=80, col="#091830", edge="#12264A"):
+    for x in range(P.w):
+        h = base + int(2.4 * math.sin(x * .13) + 1.4 * math.sin(x * .33 + 1.2))
+        P.rect(x, h, 1, P.h - h, col)
+        P.rect(x, h, 1, 1, edge)
+
+
+def _planet(P, cx, cy, r):
+    half, slope = r + 9, .16
+    for x in range(cx - half, cx + half + 1):
+        y = cy + int((x - cx) * slope)
+        P.rect(x, y - 2, 1, 1, "#3C6BB0")
+    P.disc(cx, cy, r, "#17356B")
+    P.disc(cx - 2, cy - 2, r - 2, "#24509C")
+    P.disc(cx - 4, cy - 4, r - 5, "#2F6BFF")
+    for dx, dy, rr in ((-3, 3, 2), (3, -4, 1), (5, 3, 1), (-5, -2, 1), (0, 6, 1)):
+        P.disc(cx + dx, cy + dy, rr, "#1E4488")
+    for x in range(cx - half, cx + half + 1):
+        y = cy + int((x - cx) * slope)
+        P.rect(x, y + 2, 1, 1, "#5A8AD6")
+    P.rect(cx - r + 3, cy - r + 4, 3, 1, "#A9C6FF")
+
+
+def _tri(P, cx, base, half, height, c, hi=None):
+    for k in range(height):
+        w = int(half * k / height)
+        P.rect(cx - w, base - k, 2 * w + 1, 1, c)
+        if hi and k > height * .55:
+            P.rect(cx - w, base - k, 1, 1, hi)
+
+
+def _scales(P):
+    gold, gold2, dark = "#F3C969", "#C9923A", "#7A5320"
+    stone, light, deep = "#142848", "#1D3763", "#0C1A33"
+    for k in range(10):
+        w = 12 + k * 6
+        P.rect(55 - w // 2, 52 + k, w, 1, light if k % 2 else stone)
+    P.rect(20, 61, 70, 4, stone)
+    P.rect(20, 61, 70, 1, light)
+    for x in (24, 36, 48, 60, 72):
+        P.rect(x, 65, 5, 13, light)
+        P.rect(x + 4, 65, 1, 13, deep)
+    P.rect(18, 78, 74, 3, stone)
+    P.rect(54, 28, 3, 46, gold)
+    P.rect(56, 28, 1, 46, gold2)
+    P.rect(45, 74, 21, 3, gold2)
+    P.rect(42, 77, 27, 2, gold)
+    P.rect(28, 30, 54, 3, gold)
+    P.rect(28, 32, 54, 1, gold2)
+    P.rect(54, 24, 3, 4, gold)
+    P.rect(55, 21, 1, 1, RPG_RED)
+    P.rect(54, 22, 3, 1, RPG_RED)
+    P.rect(55, 23, 1, 1, RPG_RED)
+    P.rect(29, 30, 2, 3, "#FFE6A6")
+    for y in range(34, 45, 2):
+        P.rect(32, y, 1, 1, gold2)
+        P.rect(78, y, 1, 1, gold2)
+    for cx in (32, 78):
+        P.rect(cx - 9, 45, 19, 1, "#FFE6A6")
+        P.rect(cx - 9, 46, 19, 2, gold)
+        P.rect(cx - 8, 48, 17, 2, gold2)
+        P.rect(cx - 6, 50, 13, 1, dark)
+    for x, y in ((16, 24), (92, 20), (20, 58), (90, 62)):
+        P.rect(x, y, 2, 1, "#FFE6A6")
+        P.rect(x + 1, y - 1, 1, 3, "#FFE6A6")
+
+
+def _flask(P):
+    glass, glass2, liquid = "#5FD4FF", "#2C7FBF", "#123C7A"
+    gold, gold2 = "#F3C969", "#C9923A"
+    P.rect(50, 16, 10, 3, gold2)
+    P.rect(50, 19, 10, 2, "#8A5F22")
+    P.rect(52, 21, 6, 5, "#A9C6FF")
+    P.rect(53, 21, 1, 5, "#E7F0FF")
+    P.disc(55, 52, 18, glass)
+    P.rect(50, 26, 10, 24, glass)
+    P.disc(55, 52, 16, "#0B1E3D")
+    P.rect(52, 27, 6, 23, "#0B1E3D")
+    P.disc(55, 55, 14, liquid)
+    P.rect(41, 44, 28, 2, "#2F6BFF")
+    P.rect(41, 44, 28, 1, "#5FD4FF")
+    P.ring(55, 52, 17, glass)
+    P.rect(50, 26, 1, 26, glass)
+    P.rect(59, 26, 1, 26, glass2)
+    for y in range(42, 67):
+        x = 55 + int(7 * math.sin((y - 40) * .52))
+        P.rect(x, y, 2, 1, gold if (y // 3) % 2 else "#5FD4FF")
+        if y % 4 == 0:
+            x2 = 55 - int(7 * math.sin((y - 40) * .52))
+            P.rect(min(x, x2), y, abs(x - x2) + 2, 1, "#C9923A")
+    for bx, by, br in ((48, 58, 2), (61, 62, 1), (52, 50, 1), (58, 48, 1)):
+        P.disc(bx, by, br, "#A9C6FF" if br > 1 else "#5FD4FF")
+    for cx, cy, c in ((23, 26, "#E8465A"), (86, 33, "#F3C969"), (83, 58, "#5FD4FF")):
+        P.disc(cx, cy, 3, c)
+        P.disc(cx - 1, cy - 1, 1, "#EEF4FF")
+        P.rect(cx - 5, cy, 2, 1, c)
+        P.rect(cx + 4, cy, 2, 1, c)
+        P.rect(cx, cy - 5, 1, 2, c)
+        P.rect(cx, cy + 4, 1, 2, c)
+
+
+def _castle(P):
+    st, hi, deep = "#132A4F", "#1E437A", "#0B1830"
+    gold, red = "#F3C969", "#E8465A"
+    P.rect(44, 52, 22, 27, st)
+    for x in range(44, 66, 4):
+        P.rect(x, 49, 2, 4, st)
+    for x in (34, 68):
+        P.rect(x, 46, 8, 33, st)
+        for k in range(0, 8, 4):
+            P.rect(x + k, 43, 2, 4, st)
+    P.rect(44, 52, 2, 27, hi)
+    P.rect(34, 46, 2, 33, hi)
+    P.rect(68, 46, 2, 33, hi)
+    P.rect(51, 63, 8, 16, deep)
+    P.rect(53, 66, 4, 13, "#050B18")
+    for x, y in ((47, 56), (58, 56), (37, 52), (71, 52), (37, 64), (71, 64)):
+        P.rect(x, y, 2, 3, gold)
+    P.rect(54, 21, 1, 18, "#A9C6FF")
+    P.rect(55, 22, 5, 3, red)
+    P.rect(37, 29, 1, 14, "#A9C6FF")
+    P.rect(38, 30, 4, 2, red)
+    P.rect(71, 31, 1, 12, "#A9C6FF")
+    P.rect(72, 32, 4, 2, red)
+
+
+def _trail(P):
+    mount, hi = "#12294F", "#1E437A"
+    _tri(P, 24, 82, 22, 35, mount, hi)
+    _tri(P, 86, 84, 28, 45, mount, hi)
+    for cx, base, half, height in ((24, 82, 22, 35), (86, 84, 28, 45)):
+        k = int(height * .82)
+        w = int(half * k / height)
+        P.rect(cx - w, base - height + 1, 2 * w + 1, 4, "#C9DBFF")
+        P.rect(cx - w, base - height + 5, 2 * w + 1, 1, "#6E8FFF")
+    for y in range(67, 99):
+        t = (y - 67) / 32
+        cx = 55 + int(7 * math.sin(t * 4.2))
+        hw = int(2 + 15 * t)
+        P.rect(cx - hw, y, 2 * hw, 1, "#24406F")
+        P.rect(cx - hw, y, 1, 1, "#4C74B4")
+        if y % 5 == 0:
+            P.rect(cx - 1, y, 3, 1, "#F3C969")
+    P.rect(80, 55, 2, 29, "#8A5F22")
+    P.rect(72, 55, 12, 4, "#C9923A")
+    P.rect(72, 55, 12, 1, "#F3C969")
+    P.rect(84, 56, 2, 2, "#C9923A")
+    P.rect(80, 64, 13, 4, "#C9923A")
+    P.rect(80, 64, 13, 1, "#F3C969")
+    P.rect(80, 65, 3, 2, "#8A5F22")
+    P.rect(19, 48, 1, 22, "#A9C6FF")
+    P.rect(20, 49, 7, 4, "#E8465A")
+    P.rect(20, 49, 7, 1, "#FF8A98")
+
+
+def _book(P):
+    page, page2, gold = "#DCE8FF", "#AFC8F5", "#C9923A"
+    P.rect(27, 71, 25, 12, page)
+    P.rect(58, 71, 25, 12, page)
+    for k in range(6):
+        P.rect(30 + k, 65 + k, 22 - k, 1, page)
+        P.rect(80 - k - 22, 65 + k, 22 - k, 1, page)
+    P.rect(52, 64, 6, 20, gold)
+    P.rect(52, 64, 6, 1, "#F3C969")
     for k in range(3):
-        y = cy - 26 + k * 26
-        s += f'<path d="M{cx - 118:.0f} {y:.0f}H{cx + 118:.0f}" stroke="{c}" stroke-opacity=".16" stroke-width="1"/>'
-    for sx, sy in ((-120, -82), (120, -82), (-120, 82), (120, 82)):
-        s += (f'<path d="M{cx + sx:.0f} {cy + sy - (12 if sy < 0 else -12):.0f}v{12 if sy < 0 else -12}" stroke="{c}" stroke-opacity=".45" stroke-width="2"/>'
-              f'<path d="M{cx + sx - (12 if sx < 0 else -12):.0f} {cy + sy:.0f}h{12 if sx < 0 else -12}" stroke="{c}" stroke-opacity=".45" stroke-width="2"/>')
-    return s
+        P.rect(32, 73 + k * 3, 16, 1, page2)
+        P.rect(62, 73 + k * 3, 16, 1, page2)
+    P.rect(27, 82, 52, 2, "#6E8FFF")
+    P.rect(56, 80, 3, 10, "#E8465A")
+    P.rect(56, 90, 1, 2, "#E8465A")
+    P.rect(58, 90, 1, 2, "#E8465A")
+    stars = [(49, 54), (60, 46), (45, 38), (63, 30), (54, 21), (72, 40), (38, 28)]
+    for k in range(len(stars) - 1):
+        P.line(stars[k][0], stars[k][1], stars[k + 1][0], stars[k + 1][1], "#2F6BFF", 1)
+    for x, y in stars:
+        P.rect(x - 1, y, 3, 1, "#F3C969")
+        P.rect(x, y - 1, 1, 3, "#F3C969")
+        P.rect(x, y, 1, 1, "#FFF3CE")
+    P.rect(84, 24, 6, 1, "#A9C6FF")
+    P.rect(83, 25, 8, 1, "#A9C6FF")
+    P.rect(82, 26, 10, 2, "#A9C6FF")
+    P.rect(83, 28, 8, 1, "#A9C6FF")
+    P.rect(84, 29, 6, 1, "#A9C6FF")
+    P.rect(86, 26, 3, 2, "#070E22")
+
+
+def _eye(P):
+    sclera, lid, iris, pupil = "#DCE8FF", "#8FB0E8", "#2F6BFF", "#071126"
+    for x in range(22, 89):
+        t = (x - 22) / 66
+        yt = 46 - 14 * math.sin(math.pi * t)
+        yb = 46 + 11 * math.sin(math.pi * t)
+        P.rect(x, int(yt), 1, int(yb) - int(yt) + 1, sclera)
+        P.rect(x, int(yt), 1, 1, lid)
+        P.rect(x, int(yb), 1, 1, lid)
+    P.disc(55, 46, 11, iris)
+    P.disc(55, 46, 8, "#5FD4FF")
+    P.disc(55, 46, 4, pupil)
+    P.disc(52, 43, 2, "#FFFFFF")
+    P.rect(58, 50, 2, 2, "#8FE6FF")
+    P.rect(12, 18, 10, 2, "#F3C969")
+    P.rect(12, 18, 2, 10, "#F3C969")
+    P.rect(88, 18, 10, 2, "#F3C969")
+    P.rect(96, 18, 2, 10, "#F3C969")
+    P.rect(12, 72, 10, 2, "#F3C969")
+    P.rect(12, 64, 2, 10, "#F3C969")
+    P.rect(88, 72, 10, 2, "#F3C969")
+    P.rect(96, 64, 2, 10, "#F3C969")
+    P.rect(18, 46, 4, 1, "#5FD4FF")
+    P.rect(88, 46, 4, 1, "#5FD4FF")
+    for x, y in ((36, 30), (76, 34), (40, 62), (70, 64)):
+        P.rect(x, y, 1, 3, "#F3C969")
+        P.rect(x - 1, y + 1, 3, 1, "#F3C969")
+
+
+def _shield(P):
+    fill, deep = "#12306A", "#0A1B3A"
+    ice, gold, cyan, red = "#A9C6FF", "#F3C969", "#5FD4FF", "#E8465A"
+    P.line(30, 17, 81, 76, "#3C5F9C", 4)
+    P.line(30, 17, 81, 76, "#DCE8FF", 2)
+    P.line(80, 17, 29, 76, "#3C5F9C", 4)
+    P.line(80, 17, 29, 76, "#DCE8FF", 2)
+    for x, y in ((30, 17), (80, 17)):
+        P.rect(x - 4, y, 9, 2, gold)
+        P.rect(x - 1, y - 4, 2, 4, "#8A5F22")
+    for y in range(28, 80):
+        hw = 23 if y < 50 else max(1, int(23 * (1 - (y - 50) / 31)))
+        P.rect(55 - hw, y, 2 * hw, 1, fill if y % 2 else "#143571")
+        P.rect(55 - hw, y, 2, 1, ice)
+        P.rect(55 + hw - 2, y, 2, 1, "#3C5F9C")
+    P.rect(32, 28, 46, 2, gold)
+    P.rect(53, 30, 4, 48, "#1E4488")
+    P.rect(54, 30, 1, 48, "#3C6BB0")
+    P.disc(45, 45, 7, deep)
+    P.disc(45, 45, 5, cyan)
+    P.disc(44, 44, 2, "#EEF4FF")
+    P.disc(65, 45, 7, deep)
+    P.disc(65, 45, 5, red)
+    P.disc(64, 44, 2, "#FFD9DE")
+    P.ring(45, 45, 8, "#2F6BFF")
+    P.ring(65, 45, 8, "#8A2333")
+    for x, y in ((38, 32), (72, 32), (38, 62), (72, 62)):
+        P.rect(x, y, 2, 2, gold)
+    P.rect(51, 66, 8, 1, "#C9923A")
+    P.rect(52, 68, 6, 1, "#C9923A")
+
+
+def _scene(kind, seed):
+    P = _Pix(110, 99, 4)
+    _sky(P, seed)
+    if kind == "scales":
+        _ground(P, 79, "#081428", "#12264A")
+        _scales(P)
+    elif kind == "flask":
+        P.disc(86, 18, 12, "#143571")
+        P.disc(83, 15, 8, "#1E4488")
+        _ground(P, 82, "#091830", "#12264A")
+        _flask(P)
+    elif kind == "castle":
+        _planet(P, 80, 24, 13)
+        _ground(P, 80, "#081428", "#12264A")
+        _castle(P)
+    elif kind == "trail":
+        P.disc(18, 20, 9, "#DCE8FF")
+        P.disc(21, 18, 7, "#0A1734")
+        _ground(P, 83, "#091830", "#12264A")
+        _trail(P)
+    elif kind == "book":
+        _ground(P, 83, "#081428", "#12264A")
+        _book(P)
+    elif kind == "eye":
+        P.disc(18, 78, 14, "#0C1E3E")
+        P.disc(94, 22, 16, "#0C1E3E")
+        _ground(P, 86, "#081428", "#12264A")
+        _eye(P)
+    else:
+        P.disc(20, 22, 16, "#0C1E3E")
+        P.disc(94, 78, 18, "#0C1E3E")
+        _ground(P, 86, "#081428", "#12264A")
+        _shield(P)
+    return P.render()
 
 
 def pins():
-    for i, (name, cat, desc, lang, lc, col, kind, live) in enumerate(PINS):
-        cw, ch = PIN_W, PIN_CH
-        cap = PIN_H - ch
+    for i, (name, cat, desc, lang, lc, tags, kind, live) in enumerate(PINS):
+        cw, cap = PIN_W, PIN_H - PIN_ART
+        body = (f'<defs><clipPath id="p{i}"><rect width="{cw}" height="{PIN_H}" rx="22"/></clipPath>'
+                f'<linearGradient id="top{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040A18" stop-opacity=".82"/>'
+                f'<stop offset="1" stop-color="#040A18" stop-opacity="0"/></linearGradient>'
+                f'<linearGradient id="btm{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040A18" stop-opacity="0"/>'
+                f'<stop offset="1" stop-color="#040A18" stop-opacity=".55"/></linearGradient>'
+                f'<linearGradient id="gl{i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{RPG_GOLD}" stop-opacity=".05"/>'
+                f'<stop offset=".5" stop-color="{RPG_GOLD}" stop-opacity=".8"/><stop offset="1" stop-color="{RPG_BLUE}" stop-opacity=".05"/></linearGradient>'
+                f'<filter id="s{i}" x="-25%" y="-16%" width="150%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity=".4"/></filter></defs>'
+                f'<g class="rise" style="animation-delay:{i * .07:.2f}s"><g filter="url(#s{i})"><g clip-path="url(#p{i})">'
+                f'<rect width="{cw}" height="{PIN_H}" fill="{RPG_SKY}"/>'
+                f'<rect width="{cw}" height="{PIN_ART}" fill="{RPG_SKY}"/>'
+                + _scene(kind, 11 + i * 7) +
+                f'<rect width="{cw}" height="84" fill="url(#top{i})"/>'
+                f'<rect y="{PIN_ART - 74}" width="{cw}" height="74" fill="url(#btm{i})"/>'
+                f'<rect x="12" y="12" width="16" height="2" fill="{RPG_GOLD}"/><rect x="12" y="12" width="2" height="16" fill="{RPG_GOLD}"/>'
+                f'<rect x="{cw - 28}" y="12" width="16" height="2" fill="{RPG_GOLD}"/><rect x="{cw - 14}" y="12" width="2" height="16" fill="{RPG_GOLD}"/>'
+                f'<rect x="22" y="27" width="7" height="7" transform="rotate(45 25.5 30.5)" fill="{RPG_GOLD}"/>'
+                f'<text x="38" y="37" class="pxb" font-size="14" letter-spacing="1.2" fill="{RPG_GOLD}">MISSÃO {i + 1:02d}/{len(PINS):02d}</text>'
+                f'<text x="{cw - 24}" y="36" text-anchor="end" class="px" font-size="11.5" letter-spacing="1" fill="{RPG_ICE}">{esc(cat.upper())}</text>'
+                f'<text x="26" y="{PIN_ART - 22}" class="pxb" font-size="11" letter-spacing="2" fill="{RPG_CYAN}">PROJETO</text>'
+                f'<rect y="{PIN_ART}" width="{cw}" height="{cap}" fill="{RPG_PANEL}"/>'
+                f'<rect y="{PIN_ART}" width="{cw}" height="2" fill="url(#gl{i})"/>'
+                f'<rect y="{PIN_ART}" width="{cw}" height="1" fill="{RPG_BLUE}" opacity=".7"/>')
+        tsize = 27
+        while tw("pxb", name.upper(), tsize, .4) > cw - 56 and tsize > 17:
+            tsize -= 1
+        body += (f'<text x="26" y="{PIN_ART + 54}" class="pxb" font-size="{tsize}" letter-spacing=".4" fill="{RPG_TEXT}">{esc(name.upper())}</text>'
+                 f'<text x="27" y="{PIN_ART + 86}" class="b" font-weight="700" font-size="20" fill="{RPG_GOLD}">{esc(cat)}</text>')
         lines, cur = [], ""
         for wd in desc.split():
-            if tw("b5", (cur + " " + wd).strip(), 21) > cw - 60:
+            if tw("b5", (cur + " " + wd).strip(), 18) > cw - 54:
                 lines.append(cur.strip())
                 cur = wd
             else:
                 cur += " " + wd
         lines.append(cur.strip())
-        body = (f'<defs><clipPath id="p{i}"><rect width="{cw}" height="{PIN_H}" rx="24"/></clipPath>'
-                f'<linearGradient id="g{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/>'
-                f'<stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>'
-                f'<linearGradient id="ts{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/>'
-                f'<stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>'
-                f'<linearGradient id="bs{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/>'
-                f'<stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>'
-                f'<filter id="s{i}" x="-30%" y="-20%" width="160%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity=".26"/></filter></defs>'
-                f'<g class="rise" style="animation-delay:{i * .08:.2f}s"><g filter="url(#s{i})"><g clip-path="url(#p{i})">'
-                f'<rect width="{cw}" height="{ch}" fill="{col}"/><rect width="{cw}" height="{ch}" fill="url(#g{i})"/>'
-                f'<rect width="{cw}" height="132" fill="url(#ts{i})"/>'
-                f'<rect y="{ch - 176}" width="{cw}" height="176" fill="url(#bs{i})"/>'
-                + _pin_motif(kind, cw, ch) +
-                f'<text x="30" y="46" class="b" font-weight="600" font-size="16" letter-spacing="2.2" fill="{PAPER}">{i + 1:02d} / {len(PINS):02d}</text>'
-                f'<rect x="{cw - 106}" y="22" width="84" height="32" rx="16" fill="{PIN_RED}"/>'
-                f'<text x="{cw - 64}" y="43.5" text-anchor="middle" class="b" font-weight="700" font-size="14.5" fill="#fff">Salvar</text>'
-                f'<text x="30" y="{ch - 36}" class="sri" font-size="74" fill="{PAPER}">{esc(name)}</text>'
-                f'<rect y="{ch}" width="{cw}" height="{cap}" fill="{PAPER}"/>'
-                f'<text x="30" y="{ch + 36}" class="m" font-size="18" letter-spacing="2.2" fill="{PIN_LABEL}">PROJETO</text>'
-                f'<text x="30" y="{ch + 80}" class="b" font-weight="800" font-size="33" letter-spacing="-.6" fill="{PAPER_INK}">{esc(cat)}</text>')
         for k, ln in enumerate(lines[:3]):
-            body += f'<text x="30" y="{ch + 116 + k * 26}" class="b" font-weight="500" font-size="21" fill="{PAPER_MUTE}">{esc(ln)}</text>'
-        body += (f'<rect x="30" y="{PIN_H - 56}" width="{cw - 60}" height="1" fill="#000" opacity=".1"/>'
-                 f'<circle cx="37" cy="{PIN_H - 26}" r="6" fill="{lc}"/>'
-                 f'<text x="53" y="{PIN_H - 21}" class="m" font-size="17" fill="{PAPER_MUTE}">{esc(lang)}</text>'
-                 + (f'<path d="M{cw - 42} {PIN_H - 31}l11 -11M{cw - 42} {PIN_H - 42}h11v11" stroke="{PAPER_LINK}" stroke-width="2"/>'
-                    f'<text x="{cw - 58}" y="{PIN_H - 21}" text-anchor="end" class="m" font-size="16.5" fill="{PAPER_LINK}">ver projeto</text>'
-                    if live else
-                    f'<text x="{cw - 30}" y="{PIN_H - 21}" text-anchor="end" class="m" font-size="13" letter-spacing=".8" fill="{PIN_LABEL}">EM DESENVOLVIMENTO</text>')
-                 + f'<rect x=".5" y=".5" width="{cw - 1}" height="{PIN_H - 1}" rx="24" stroke="#fff" stroke-opacity=".09"/>'
-                 + '</g></g></g>')
-        doc(f"13-pin-{i + 1}.svg", PIN_W, PIN_H, body, fonts=("b5", "b8", "mo", "sri"))
-    print(f"  13-pin-*.svg                  {len(PINS)} pins")
+            body += f'<text x="26" y="{PIN_ART + 118 + k * 23}" class="b" font-weight="500" font-size="18" fill="{RPG_MUTE}">{esc(ln)}</text>'
+        x = 26
+        for k, tg in enumerate(tags[:3]):
+            w = tw("px", tg.upper(), 10.5, .6) + 20
+            if x + w > cw - 26:
+                break
+            body += (f'<g class="pop" style="animation-delay:{.25 + k * .07:.2f}s"><rect x="{x:.0f}" y="{PIN_ART + 186}" width="{w:.0f}" height="24" rx="7" '
+                     f'fill="{RPG_PANEL2}" stroke="{RPG_LINE}"/>'
+                     f'<text x="{x + w / 2:.0f}" y="{PIN_ART + 202}" text-anchor="middle" class="px" font-size="10.5" letter-spacing=".6" fill="{RPG_ICE}">{esc(tg.upper())}</text></g>')
+            x += w + 7
+        body += (f'<rect x="26" y="{PIN_H - 58}" width="{cw - 52}" height="1" fill="{RPG_LINE}"/>'
+                 f'<circle cx="33" cy="{PIN_H - 30}" r="5" fill="{lc}"/>'
+                 f'<text x="46" y="{PIN_H - 25.5}" class="m" font-size="15" fill="{RPG_MUTE}">{esc(lang)}</text>')
+        if live:
+            body += (f'<path d="M{cw - 42} {PIN_H - 35}l10 -10M{cw - 42} {PIN_H - 46}h10v10" stroke="{RPG_CYAN}" stroke-width="2"/>'
+                     f'<text x="{cw - 56}" y="{PIN_H - 25.5}" text-anchor="end" class="pxb" font-size="11" letter-spacing="1" fill="{RPG_CYAN}">VER PROJETO</text>')
+        else:
+            body += (f'<rect x="{cw - 182}" y="{PIN_H - 44}" width="156" height="24" rx="7" fill="#2A1720" stroke="#6E2A3A"/>'
+                     f'<text x="{cw - 104}" y="{PIN_H - 27}" text-anchor="middle" class="pxb" font-size="9.5" letter-spacing=".7" fill="#FF9AAA">EM DESENVOLVIMENTO</text>')
+        body += (f'<rect x="1" y="1" width="{cw - 2}" height="{PIN_H - 2}" rx="22" stroke="{RPG_LINE}"/>'
+                 f'<rect x="5.5" y="5.5" width="{cw - 11}" height="{PIN_H - 11}" rx="18" stroke="{RPG_BLUE}" stroke-opacity=".28"/>'
+                 '</g></g></g>')
+        doc(f"13-pin-{i + 1}.svg", PIN_W, PIN_H, body, fonts=("b5", "b7", "mo", "px", "pxb"))
+    print(f"  13-pin-*.svg                  {len(PINS)} cards")
 
 
 # ─────────── 12 · CONNECT buttons + footer ───────────
