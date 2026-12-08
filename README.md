@@ -3,7 +3,8 @@
 </div>
 
 <p align="center">
-  Desenvolvedor full-stack em Caxias (MA). Construo sistemas institucionais, APIs REST e interfaces web na Fábrica de Software da UniFacema. Engenharia de Software (7º) e ADS (4º). Buscando estágio.
+  Desenvolvedor full-stack em Caxias (MA). Construo sistemas institucionais, APIs REST e interfaces web na Fábrica de Software da UniFacema.<br />
+  Engenharia de Software (7º) e ADS (4º). Buscando estágio.
 </p>
 
 <p align="center">
@@ -14,6 +15,9 @@
   <img src="https://img.shields.io/badge/C%23%20%2F%20.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="C# e .NET" />
   <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
@@ -31,19 +35,11 @@
 </p>
 
 <p align="center">
-  <strong>Outros projetos:</strong> <a href="https://github.com/JNeves07/Bussola">Bussola</a> · <a href="https://github.com/JNeves07/Farol">Farol</a> · <a href="https://github.com/JNeves07/Rastro">Rastro</a> · <a href="https://github.com/JNeves07/Juris-Lab">Juris-Lab</a> · <a href="https://github.com/JNeves07/VariantScope">VariantScope</a> · <a href="https://github.com/JNeves07/astraverso">Astraverso</a> · <a href="https://github.com/JNeves07?tab=repositories">todos os repositórios</a>
+  <strong>Outros projetos:</strong> <a href="https://github.com/JNeves07/Bussola">Bussola</a> · <a href="https://github.com/JNeves07/Farol">Farol</a> · <a href="https://github.com/JNeves07/Rastro">Rastro</a> · <a href="https://github.com/JNeves07/Juris-Lab">Juris-Lab</a> · <a href="https://github.com/JNeves07/VariantScope">VariantScope</a> · <a href="https://github.com/JNeves07/TrilhaCerta">TrilhaCerta</a> · <a href="https://github.com/JNeves07/astraverso">Astraverso</a> · <a href="https://github.com/JNeves07?tab=repositories">todos os repositórios</a>
 </p>
 
 <p align="center">
   <strong>Em desenvolvimento:</strong> Retinova, triagem de retinopatia diabética por celular com câmera ao vivo, lente 3D e IA offline. Projeto para o Campus Mobile.
-</p>
-
-<p align="center">
-  <img src="./profile/cards/10-trajetoria.svg" width="100%" alt="Formação, experiência, idiomas e objetivo" />
-</p>
-
-<p align="center">
-  <img src="./profile/cards/06-contributions.svg" width="100%" alt="Calendário de contribuições do último ano" />
 </p>
 
 <p align="center">
@@ -54,6 +50,11 @@
   <a href="https://wa.me/5599981897798"><img src="./profile/cards/12-link-5-whatsapp.svg" width="16%" alt="WhatsApp" /></a>
   <a href="https://jneves07.github.io/astraverso/"><img src="./profile/cards/12-link-6-astraverso.svg" width="16%" alt="Astraverso" /></a>
 </p>
+
+<div align="center">
+  <img src="./profile/cards/10-trajetoria.svg" width="100%" alt="Formação, experiência, idiomas e objetivo" />
+  <img src="./profile/cards/06-contributions.svg" width="100%" alt="Calendário de contribuições do último ano" />
+</div>
 
 <p align="center">
   <img src="./profile/cards/12-footer.svg" width="100%" alt="Obrigado pela visita" />
