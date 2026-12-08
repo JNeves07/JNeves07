@@ -2,12 +2,12 @@
   <img src="./profile/cards/01-header.svg" width="100%" alt="João Marcelo, desenvolvedor full-stack" />
 </div>
 
-<p align="center">
-  Desenvolvedor full-stack em Caxias (MA). Construo sistemas institucionais, APIs REST e interfaces web na Fábrica de Software da UniFacema.<br />
-  Engenharia de Software (7º) e ADS (4º). Buscando estágio.
-</p>
+## Sobre
 
-<p align="center">
+Desenvolvedor full-stack em Caxias (MA). Construo sistemas institucionais, APIs REST e interfaces web na Fábrica de Software da UniFacema.<br />
+Engenharia de Software (7º) e ADS (4º). Buscando estágio.
+
+<p>
   <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP" />
   <img src="https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel" />
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
 </p>
 
-<p align="center">
+<p>
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
