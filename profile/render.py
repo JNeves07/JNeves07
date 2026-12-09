@@ -366,7 +366,7 @@ def about(avatar_src):
         ("in", "Stack do dia a dia?"),
         ("out", "PHP · Laravel · Python · FastAPI · C#/.NET · React · Docker · PostgreSQL/MySQL"),
         ("in", "E agora?"),
-        ("out", "Eng. Software (7º) + ADS (4º) · UniFacema. Estudando ML, Cibersegurança (Pentest) e Análise de Malware. Buscando estágio."),
+        ("out", "Eng. Software (7º) + ADS (4º) · UniFacema. 2º lugar na Hackathon e 1º na MIC. Estudando ML, Cibersegurança (Pentest) e Análise de Malware. Buscando estágio."),
     ]
     D = 22
     body = card(W, H)
@@ -414,9 +414,9 @@ def about(avatar_src):
 
 # ─────────── 03 · TECH STACK on spinning 3D rings ───────────
 RINGS = [
-    ("LINGUAGENS & FRONT-END", ["php", "javascript", "typescript", "python", "csharp", "html5", "css", "react", "bootstrap", "tailwindcss"], 1),
-    ("APIs & DADOS", ["laravel", "fastapi", "dotnet", "nodedotjs", "express", "postgresql", "mysql", "mongodb", "redis", "duckdb"], -1),
-    ("INFRA & FERRAMENTAS", ["docker", "linux", "nginx", "git", "github", "githubactions", "vercel", "postman", "astro", "sqlite"], 1),
+    ("LINGUAGENS & FRONT-END", ["php", "javascript", "typescript", "python", "csharp", "html5", "css", "react", "bootstrap", "tailwindcss", "astro"], 1),
+    ("APIs & DADOS", ["laravel", "fastapi", "dotnet", "nodedotjs", "express", "postgresql", "mysql", "mongodb", "redis", "duckdb", "sqlite"], -1),
+    ("INFRA & FERRAMENTAS", ["docker", "linux", "nginx", "git", "github", "githubactions", "vercel", "postman", "githubpages", "vite", "whatsapp"], 1),
 ]
 
 
@@ -782,6 +782,43 @@ def trajetoria():
                  f'<text x="{x + 22:.0f}" y="256" class="m" font-size="10.5" fill="{INK}" opacity=".55">{esc(sub)}</text></g></g>')
     css = ".hover{animation:hover 5s ease-in-out infinite}@keyframes hover{50%{transform:translateY(-5px)}}"
     doc("10-trajetoria.svg", W, H, body, css, fonts=("b7", "b8", "mo"))
+
+
+# ─────────── 14 · CONQUISTAS (medalhas) ───────────
+def conquistas():
+    W, H = 1280, 272
+    A = [("1º", "LUGAR", "MIC UniFacema", "Pesquisa e inovação", "MIC", "#F3C969", "#C9923A", "#7A4E12"),
+         ("2º", "LUGAR", "Hackathon UniFacema", "Desafio de desenvolvimento", "HACKATHON", "#E8EDF7", "#A8B7D8", "#45536B")]
+    body = card(W, H, "Conquistas")
+    body += (f'<text x="{W - 32}" y="47" text-anchor="end" class="m fade" font-size="11.5" '
+             f'letter-spacing="1" fill="{MUTE}">PREMIAÇÕES ACADÊMICAS</text>')
+    w = (W - 64 - 20) / 2
+    for k, (rank, lab, event, sub, chip, hi, mid, lo) in enumerate(A):
+        x = 32 + k * (w + 20)
+        y, h = 96, 148
+        cx, cy = x + 92, y + 74
+        body += (
+            f'<defs><linearGradient id="mt{k}" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0" stop-color="{hi}"/><stop offset=".5" stop-color="{mid}"/><stop offset="1" stop-color="{lo}"/></linearGradient>'
+            f'<linearGradient id="pn{k}" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0" stop-color="{mid}" stop-opacity=".16"/><stop offset="1" stop-color="{mid}" stop-opacity="0"/></linearGradient></defs>'
+            f'<g class="rise" style="animation-delay:{.15 + k * .12:.2f}s">'
+            f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="{h}" rx="18" fill="url(#pn{k})" stroke="{LINE}"/>'
+            f'<rect x="{x + 24:.0f}" y="{y + 18}" width="3" height="{h - 36}" rx="1.5" fill="{mid}"/>'
+            f'<path d="M{cx - 30:.0f} {cy - 30:.0f}l-15 -25l21 6z" fill="{lo}"/>'
+            f'<path d="M{cx + 30:.0f} {cy - 30:.0f}l15 -25l-21 6z" fill="{lo}"/>'
+            f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="44" fill="url(#mt{k})"/>'
+            f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="35" fill="{BG}" stroke="{mid}" stroke-width="1.6"/>'
+            f'<text x="{cx:.0f}" y="{cy + 12:.0f}" text-anchor="middle" class="b" font-weight="800" font-size="27" fill="{hi}">{rank}</text>'
+            f'<text x="{x + 168:.0f}" y="{y + 44}" class="m" font-size="11" letter-spacing="2.4" fill="{mid}">{chip}</text>'
+            f'<text x="{x + 168:.0f}" y="{y + 80}" class="b" font-weight="800" font-size="25" fill="{TEXT}">{esc(event)}</text>'
+            f'<text x="{x + 168:.0f}" y="{y + 106}" class="m" font-size="12" fill="{MUTE}">{esc(sub)}</text>'
+            f'<text x="{x + 168:.0f}" y="{y + 132}" class="b" font-weight="700" font-size="14" fill="{hi}">{rank} {lab.lower()}</text>'
+            f'<g class="breathe" style="animation-delay:{k * .8:.1f}s">'
+            f'<path d="M{x + w - 56:.0f} {y + 30}l4 8l8 4l-8 4l-4 8l-4 -8l-8 -4l8 -4z" fill="{mid}" opacity=".7"/>'
+            f'<path d="M{x + w - 88:.0f} {y + 22}l2.6 5l5 2.6l-5 2.6l-2.6 5l-2.6 -5l-5 -2.6l5 -2.6z" fill="{hi}" opacity=".45"/></g>'
+            f'</g>')
+    doc("14-conquistas.svg", W, H, body, "", fonts=("b7", "b8", "mo"))
 
 
 # ─────────── 11 · PINNED-STYLE REPO CARDS (coloured) ───────────
@@ -1482,4 +1519,4 @@ if __name__ == "__main__":
     st = load_stats()
     av = header(st)
     about(av); stack(); stats_card(st); langs_card(st); streak_card(st); contrib(st)
-    activity(st); trophies(st); trajetoria(); repos(); pins(); connect()
+    activity(st); trophies(st); trajetoria(); conquistas(); repos(); pins(); connect()
