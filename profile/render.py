@@ -900,6 +900,8 @@ PINS = [
      "Dart", "#00B4AB", ["Dart", "Flutter", "IA offline"], "eye", False),
     ("Aegis Twin Core", "Segurança de APIs", "Grafo de intenção, Envoy, eBPF e aprendizado federado com privacidade.",
      "Python", "#3572A5", ["Envoy", "eBPF", "Federação"], "shield", False),
+    ("Swarmurai", "Agentes de IA", "OpenCode, Claude e Codex em paralelo, cada um na sua branch: logs, diff e merge.",
+     "Python", "#3572A5", ["OpenCode", "Claude Code", "Codex"], "samurai", True),
 ]
 
 
@@ -1374,6 +1376,68 @@ def _shield(P):
         P.rect(x, y, 1, 1, c)
 
 
+def _samurai(P):
+    """Ronin pixel art: chifres dourados, armadura vermelha, katana de aço."""
+    preto, cinza = "#161A22", "#2A3040"
+    vermelho, vermelho2 = "#E63950", "#9B2438"
+    laranja, amarelo, ciano, aco = "#F58A2A", "#FFD23E", "#7FE7F5", "#C7CEDA"
+    # chifres do kabuto
+    P.rect(28, 6, 3, 3, laranja)
+    P.rect(79, 6, 3, 3, laranja)
+    P.rect(28, 9, 3, 13, amarelo)
+    P.rect(79, 9, 3, 13, amarelo)
+    P.rect(31, 20, 8, 3, laranja)
+    P.rect(71, 20, 8, 3, laranja)
+    # elmo e rosto
+    P.rect(38, 14, 34, 6, preto)
+    P.rect(34, 20, 42, 6, preto)
+    P.rect(42, 15, 26, 3, cinza)
+    P.rect(32, 26, 46, 4, preto)
+    P.rect(40, 33, 30, 10, preto)
+    P.rect(42, 35, 6, 6, vermelho)
+    P.rect(62, 35, 6, 6, vermelho)
+    P.rect(56, 36, 3, 3, ciano)
+    P.rect(50, 41, 10, 2, cinza)
+    P.rect(42, 43, 26, 4, vermelho2)
+    # ombreiras vermelhas (sode)
+    P.rect(22, 46, 18, 5, vermelho)
+    P.rect(20, 51, 22, 6, vermelho)
+    P.rect(22, 57, 18, 5, vermelho2)
+    P.rect(26, 48, 3, 2, "#F2F4F8")
+    P.rect(70, 46, 18, 5, vermelho)
+    P.rect(68, 51, 22, 6, vermelho)
+    P.rect(70, 57, 18, 5, vermelho2)
+    P.rect(78, 48, 3, 2, "#F2F4F8")
+    # peito, cinto e nó dourado
+    P.rect(44, 47, 22, 8, vermelho)
+    P.rect(42, 55, 26, 4, preto)
+    P.rect(52, 54, 6, 4, laranja)
+    P.rect(42, 59, 26, 4, preto)
+    # katana à esquerda e lâmina curta à direita
+    P.line(8, 52, 38, 48, aco, 2)
+    P.rect(5, 51, 4, 3, amarelo)
+    P.rect(2, 52, 3, 2, laranja)
+    P.rect(38, 46, 3, 6, vermelho2)
+    P.rect(40, 49, 4, 4, preto)
+    P.rect(84, 58, 6, 12, vermelho)
+    P.rect(85, 70, 5, 5, preto)
+    P.line(90, 72, 101, 70, laranja, 2)
+    P.rect(101, 69, 4, 3, amarelo)
+    # skirt de armadura, pernas e botas
+    P.rect(40, 63, 30, 4, vermelho)
+    P.rect(38, 67, 34, 4, vermelho2)
+    P.rect(40, 71, 30, 4, vermelho)
+    P.rect(42, 75, 10, 12, preto)
+    P.rect(58, 75, 10, 12, preto)
+    P.rect(42, 80, 4, 6, vermelho)
+    P.rect(64, 80, 4, 6, vermelho)
+    P.rect(46, 77, 2, 4, cinza)
+    P.rect(62, 77, 2, 4, cinza)
+    P.rect(40, 87, 14, 4, preto)
+    P.rect(56, 87, 14, 4, preto)
+    P.rect(18, 91, 74, 2, preto)
+
+
 def _scene(kind, seed):
     P = _Pix(110, 99, 4)
     _sky(P, seed)
@@ -1404,6 +1468,9 @@ def _scene(kind, seed):
         P.disc(94, 22, 16, "#0C1E3E")
         _ground(P, 86, "#081428", "#12264A")
         _eye(P)
+    elif kind == "samurai":
+        _ground(P, 86, "#081428", "#12264A")
+        _samurai(P)
     else:
         _net(P)
         _ground(P, 86, "#081428", "#12264A")
