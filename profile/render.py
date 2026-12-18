@@ -1438,44 +1438,167 @@ def _samurai(P):
     P.rect(18, 91, 74, 2, preto)
 
 
+def _icon_scales(P):
+    gold, gold2 = "#F3C969", "#C9923A"
+    P.rect(54, 32, 3, 42, gold)
+    P.line(28, 34, 82, 34, gold, 2)
+    P.disc(55, 28, 3, RPG_RED)
+    P.line(28, 34, 20, 52, gold)
+    P.line(28, 34, 36, 52, gold)
+    P.rect(18, 52, 20, 3, gold2)
+    P.line(82, 34, 74, 52, gold)
+    P.line(82, 34, 90, 52, gold)
+    P.rect(72, 52, 20, 3, gold2)
+    P.rect(42, 74, 26, 3, gold2)
+    P.rect(47, 77, 16, 2, gold)
+
+
+def _icon_flask(P):
+    glass, deep = "#5FD4FF", "#2C7FBF"
+    P.rect(47, 18, 16, 4, "#DFF3FF")
+    P.rect(50, 22, 10, 12, glass)
+    P.disc(55, 54, 20, "#16406E")
+    P.rect(43, 60, 24, 9, deep)
+    P.rect(45, 42, 3, 12, "#A9C6FF")
+    for bx, by in ((50, 63), (59, 58), (63, 65)):
+        P.rect(bx, by, 2, 2, "#DFF3FF")
+
+
+def _icon_castle(P):
+    stone, stone2, gold, red = "#243A63", "#1B2C4C", "#F3C969", "#E8465A"
+    P.rect(30, 50, 50, 32, stone)
+    P.rect(22, 38, 14, 44, stone2)
+    P.rect(74, 38, 14, 44, stone2)
+    for bx in (22, 28, 74, 80):
+        P.rect(bx, 34, 4, 5, stone2)
+    P.rect(48, 44, 14, 6, stone)
+    P.rect(48, 40, 4, 5, stone)
+    P.rect(58, 40, 4, 5, stone)
+    P.rect(50, 66, 10, 16, "#070E22")
+    for wx, wy in ((27, 52), (79, 52), (54, 58)):
+        P.rect(wx, wy, 3, 5, gold)
+    P.line(29, 34, 29, 22, gold)
+    P.rect(29, 22, 8, 4, red)
+    P.line(81, 34, 81, 22, gold)
+    P.rect(81, 22, 8, 4, red)
+
+
+def _icon_trail(P):
+    gold, red = "#F3C969", "#E8465A"
+    for i in range(18):
+        x = 18 + i * 4
+        y = int(74 - i * 2.6 + 4 * math.sin(i * .7))
+        P.disc(x, y, 1, "#5FD4FF")
+    P.disc(18, 74, 4, gold)
+    P.line(88, 52, 88, 26, gold, 2)
+    P.rect(88, 26, 11, 6, red)
+
+
+def _icon_book(P):
+    cover, page, line, gold = "#6D28D9", "#EAF6FF", "#8FB3D9", "#F3C969"
+    P.rect(26, 38, 28, 38, cover)
+    P.rect(56, 38, 28, 38, cover)
+    P.rect(30, 42, 23, 30, page)
+    P.rect(59, 42, 22, 30, page)
+    P.rect(53, 38, 4, 38, "#3B1470")
+    for yy in (48, 54, 60, 66):
+        P.rect(34, yy, 15, 2, line)
+        P.rect(63, yy, 14, 2, line)
+    P.disc(55, 28, 2, gold)
+    P.rect(55, 24, 1, 9, gold)
+    P.rect(51, 28, 9, 1, gold)
+
+
+def _icon_eye(P):
+    P.disc(55, 52, 23, "#DCE8FF")
+    P.disc(55, 52, 12, "#2F6BFF")
+    P.disc(55, 52, 6, "#0A1734")
+    P.rect(51, 47, 3, 3, "#FFFFFF")
+    P.rect(38, 34, 34, 3, "#2C7FBF")
+    P.rect(40, 68, 30, 3, "#2C7FBF")
+
+
+def _icon_shield(P):
+    gold, blue = "#F3C969", "#1D3763"
+    P.rect(32, 20, 46, 8, gold)
+    P.rect(30, 28, 50, 30, gold)
+    P.rect(34, 58, 42, 6, gold)
+    P.rect(38, 64, 34, 6, gold)
+    P.rect(43, 70, 24, 5, gold)
+    P.rect(48, 75, 14, 5, gold)
+    P.rect(52, 80, 6, 4, gold)
+    P.rect(36, 24, 38, 6, blue)
+    P.rect(34, 30, 42, 26, blue)
+    P.rect(38, 56, 34, 5, blue)
+    P.rect(42, 61, 26, 5, blue)
+    P.rect(47, 66, 16, 4, blue)
+    P.disc(55, 44, 10, "#2F6BFF")
+    P.line(50, 44, 54, 48, "#FFFFFF", 2)
+    P.line(54, 48, 61, 40, "#FFFFFF", 2)
+
+
+def _ronin_head(P):
+    """Cabeça minimalista do ronin: chifres dourados, olho ciano, ombros vermelhos."""
+    preto, cinza = "#161A22", "#2A3040"
+    vermelho, vermelho2 = "#E63950", "#9B2438"
+    laranja, amarelo, ciano = "#F58A2A", "#FFD23E", "#7FE7F5"
+    P.rect(24, 10, 5, 5, laranja)
+    P.rect(81, 10, 5, 5, laranja)
+    P.rect(24, 15, 5, 13, amarelo)
+    P.rect(81, 15, 5, 13, amarelo)
+    P.rect(29, 26, 10, 4, laranja)
+    P.rect(71, 26, 10, 4, laranja)
+    P.rect(40, 18, 30, 10, preto)
+    P.rect(36, 28, 38, 8, preto)
+    P.rect(44, 20, 22, 4, cinza)
+    P.rect(34, 36, 42, 6, preto)
+    P.rect(32, 42, 46, 4, vermelho2)
+    P.rect(42, 46, 26, 14, preto)
+    P.rect(44, 48, 6, 8, vermelho)
+    P.rect(60, 48, 6, 8, vermelho)
+    P.rect(54, 49, 3, 4, ciano)
+    P.rect(50, 57, 10, 2, cinza)
+    P.rect(46, 60, 18, 4, vermelho2)
+    P.rect(26, 66, 58, 8, vermelho)
+    P.rect(30, 74, 50, 6, vermelho2)
+
+
 def _scene(kind, seed):
     P = _Pix(110, 99, 4)
     _sky(P, seed)
     if kind == "scales":
         _ground(P, 79, "#081428", "#12264A")
-        _scales(P)
+        _icon_scales(P)
     elif kind == "flask":
         P.disc(86, 18, 12, "#143571")
         P.disc(83, 15, 8, "#1E4488")
         _ground(P, 82, "#091830", "#12264A")
-        _flask(P)
+        _icon_flask(P)
     elif kind == "castle":
         _planet(P, 80, 24, 13)
         _ground(P, 80, "#081428", "#12264A")
-        _castle(P)
+        _icon_castle(P)
     elif kind == "trail":
         P.disc(18, 20, 9, "#DCE8FF")
         P.disc(21, 18, 7, "#0A1734")
         _ground(P, 83, "#091830", "#12264A")
-        _trail(P)
+        _icon_trail(P)
     elif kind == "book":
         _comet(P, 32, 20)
         _planet(P, 88, 21, 8)
         _ground(P, 83, "#081428", "#12264A")
-        _book(P)
+        _icon_book(P)
     elif kind == "eye":
         P.disc(18, 78, 14, "#0C1E3E")
         P.disc(94, 22, 16, "#0C1E3E")
         _ground(P, 86, "#081428", "#12264A")
-        _eye(P)
+        _icon_eye(P)
     elif kind == "samurai":
         _ground(P, 86, "#081428", "#12264A")
-        _samurai(P)
+        _ronin_head(P)
     else:
-        _net(P)
         _ground(P, 86, "#081428", "#12264A")
-        _rune(P, 55, 86, 33, 4)
-        _shield(P)
+        _icon_shield(P)
     return P.render()
 
 
