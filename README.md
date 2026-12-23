@@ -72,7 +72,7 @@ Desenvolvedor full-stack em Caxias (MA). Construo sistemas institucionais, APIs 
 
 <p align="center">
   <img src="./profile/cards/13-pin-7.svg" width="48%" alt="Aegis Twin Core, defesa de APIs críticas com Envoy e eBPF" />
-  <a href="https://github.com/JNeves07/swarmurai"><img src="./profile/cards/13-pin-8.svg" width="48%" alt="Swarmurai, agentes de código em paralelo com logs, diff e merge" /></a>
+  <a href="https://github.com/JNeves07/ronin"><img src="./profile/cards/13-pin-8.svg" width="48%" alt="Ronin, agentes de código em paralelo com logs ao vivo, diff e merge" /></a>
 </p>
 
 <p align="center">

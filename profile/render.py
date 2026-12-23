@@ -900,7 +900,7 @@ PINS = [
      "Dart", "#00B4AB", ["Dart", "Flutter", "IA offline"], "eye", False),
     ("Aegis Twin Core", "Segurança de APIs", "Grafo de intenção, Envoy, eBPF e aprendizado federado com privacidade.",
      "Python", "#3572A5", ["Envoy", "eBPF", "Federação"], "shield", False),
-    ("Swarmurai", "Agentes de IA", "OpenCode, Claude e Codex em paralelo, cada um na sua branch: logs, diff e merge.",
+    ("Ronin", "Agentes de IA", "OpenCode, Claude e Codex em paralelo, cada um na sua branch: logs ao vivo, diff e merge.",
      "Python", "#3572A5", ["OpenCode", "Claude Code", "Codex"], "samurai", True),
 ]
 
